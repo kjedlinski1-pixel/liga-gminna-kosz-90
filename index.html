@@ -204,11 +204,82 @@ details p,details li{color:var(--muted)}
 /* ---------- bottom nav ---------- */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#05051a;border-top:3px solid var(--yellow);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-.bottomnav .inner{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
-.bottomnav button{background:none;border:none;color:var(--muted);font-family:"Barlow Condensed";font-weight:700;
-  text-transform:uppercase;font-size:14.5px;padding:9px 1px 8px;min-height:56px}
+.bottomnav .inner{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr)}
+.bottomnav button{position:relative;background:none;border:none;color:var(--muted);font-family:"Barlow Condensed";font-weight:700;
+  text-transform:uppercase;font-size:13.5px;padding:9px 0 8px;min-height:56px;letter-spacing:.01em}
 .bottomnav button .ic{display:block;font-size:19px;line-height:1.1}
 .bottomnav button[aria-pressed=true]{color:#000;background:var(--yellow)}
+.bottomnav button.nav-transfer{color:#fff;background:linear-gradient(180deg,#b3126e,#7d0a4c);
+  box-shadow:inset 0 3px 0 var(--yellow)}
+.bottomnav button.nav-transfer[aria-pressed=true]{color:#000;background:var(--yellow);box-shadow:inset 0 3px 0 var(--magenta)}
+.navbadge{position:absolute;top:3px;right:calc(50% - 24px);background:var(--green);color:#000;
+  border:2px solid #000;border-radius:999px;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  font-weight:700;line-height:1;padding:2px 6px;min-width:22px}
+@media(max-width:480px){.bottomnav button{font-size:11.5px}.bottomnav button .ic{font-size:17px}
+  .navbadge{right:2px;font-size:10px;padding:1px 5px;min-width:19px}}
+
+/* ---------- transfery ---------- */
+.transfer-cta{background:linear-gradient(180deg,#ff3ea5,#c2187a);color:#fff}
+.subtabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 4px}
+.subtabs button{flex:1 1 30%;background:#0b0b26;color:var(--ink);border:2px solid var(--line);
+  border-radius:11px;padding:10px 4px;font-family:"Barlow Condensed";font-weight:800;
+  text-transform:uppercase;font-size:16.5px;line-height:1.15;min-height:52px}
+.subtabs button small{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  font-weight:400;text-transform:none;color:var(--muted)}
+.subtabs button[aria-pressed=true]{background:var(--yellow);color:#000;border-color:#000}
+.subtabs button[aria-pressed=true] small{color:#333}
+.steps3{display:grid;gap:8px;margin:12px 0 2px}
+@media(min-width:680px){.steps3{grid-template-columns:repeat(3,1fr)}}
+.steps3 div{background:#0b0b26;border:2px solid var(--line);border-radius:11px;padding:9px 11px;
+  font-size:14.5px;color:var(--muted)}
+.steps3 b{color:var(--yellow);font-family:"Barlow Condensed";font-size:19px;text-transform:uppercase;display:block}
+.budgetgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 2px}
+.budgetgrid .b{background:#000;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.budgetgrid .b span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.budgetgrid .b b{font-family:"Barlow Condensed";font-size:27px;line-height:1.05;color:var(--yellow)}
+.budgetgrid .b b.neg{color:var(--red)}
+.poschips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.poschips button{flex:1;min-width:52px;background:#0b0b26;color:var(--ink);border:2px solid var(--line);
+  border-radius:999px;padding:8px 4px;font-weight:800;font-size:14px;min-height:44px}
+.poschips button[aria-pressed=true]{background:var(--cyan);color:#000;border-color:#000}
+.filtergrid{display:grid;gap:10px;margin-top:8px}
+@media(min-width:680px){.filtergrid{grid-template-columns:1fr 1fr 1fr}}
+input[type=range]{width:100%;height:44px;accent-color:var(--yellow);cursor:pointer}
+.tcard{background:#0b0b26;border:2px solid var(--line);border-radius:14px;padding:13px;margin:11px 0}
+.tcard.free{border-color:var(--green)}
+.tcard .top{display:flex;gap:12px;align-items:center}
+.tavatar{width:50px;height:50px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-family:"Barlow Condensed";font-weight:800;font-size:22px;color:#fff;border:3px solid #fff;
+  text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+.tcard .who{flex:1;min-width:0}
+.tcard .who b{font-family:"Barlow Condensed";font-size:19px;text-transform:uppercase;line-height:1.08;display:block;overflow-wrap:break-word;hyphens:auto}
+.tcard .who span{color:var(--muted);font-size:13.5px}
+.tcard .pricebox{text-align:right;flex:0 0 auto}
+.tcard .pricebox b{font-family:"Barlow Condensed";font-size:22px;white-space:nowrap;line-height:1;color:var(--yellow);display:block}
+.tcard .pricebox.free b{color:var(--green)}
+.tcard .pricebox span{font-size:11.5px;color:var(--muted);text-transform:uppercase}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:11px 0 4px}
+.tgrid div{background:#12122e;border:1px solid #26265a;border-radius:9px;padding:6px 8px;text-align:center}
+.tgrid span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tgrid b{font-family:"Barlow Condensed";font-size:20px;line-height:1.1}
+.stars{color:var(--yellow);letter-spacing:1px;font-size:13px;white-space:nowrap;display:block}
+.stars .off{color:#3a3a6e}
+.tgrid .stars span{display:inline;font-size:13px;text-transform:none;letter-spacing:1px}
+.tbtns{display:flex;gap:9px;margin-top:11px}
+.tbtns .btn{flex:1;font-size:17px;padding:13px 8px;min-height:52px}
+.tbtns .btn.neg{flex:1.5;font-family:"Barlow Condensed";font-size:21px;text-transform:uppercase;letter-spacing:.03em}
+.speech{background:#000;border:2px solid var(--cyan);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:16px}
+.speech b{color:var(--cyan)}
+.negsteps{display:flex;gap:8px;margin:10px 0}
+.negsteps div{flex:1;text-align:center;border:2px solid var(--line);border-radius:10px;padding:8px 4px;
+  font-family:"Barlow Condensed";font-weight:800;text-transform:uppercase;font-size:16px;color:var(--muted)}
+.negsteps div.on{background:var(--yellow);color:#000;border-color:#000}
+.negsteps div.done{background:#06260f;color:var(--green);border-color:var(--green)}
+.quickbtns{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 2px}
+.quickbtns button{flex:1;min-width:96px;background:#23235a;color:var(--ink);border:2px solid var(--line);
+  border-radius:10px;padding:9px 6px;font-weight:700;min-height:46px}
+.offerhint{font-weight:700;margin:6px 0 0}
+.offerhint.low{color:var(--red)} .offerhint.mid{color:var(--yellow)} .offerhint.high{color:var(--green)}
 
 /* ---------- match overlay ---------- */
 .overlay{position:fixed;inset:0;z-index:70;background:radial-gradient(800px 460px at 50% -8%,#3a1458,transparent 60%),#07071c;
@@ -563,6 +634,7 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
     <div class="chips" id="statChips"></div>
     <section id="tab-biuro"></section>
     <section id="tab-sklad" class="hidden"></section>
+    <section id="tab-transfery" class="hidden"></section>
     <section id="tab-tabela" class="hidden"></section>
     <section id="tab-puchar" class="hidden"></section>
     <section id="tab-multi" class="hidden"></section>
@@ -573,6 +645,7 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
   <nav class="bottomnav" aria-label="Menu gry"><div class="inner">
     <button data-tab="biuro" aria-pressed="true" onclick="showTab('biuro')"><span class="ic">▦</span>Biuro</button>
     <button data-tab="sklad" aria-pressed="false" onclick="showTab('sklad')"><span class="ic">♟</span>Skład</button>
+    <button data-tab="transfery" class="nav-transfer" aria-pressed="false" onclick="showTab('transfery')" aria-label="Transfery — kup zawodnika"><span class="ic">⇄</span>Transfery<span class="navbadge hidden" id="transferBadge"></span></button>
     <button data-tab="tabela" aria-pressed="false" onclick="showTab('tabela')"><span class="ic">☰</span>Tabela</button>
     <button data-tab="puchar" aria-pressed="false" onclick="showTab('puchar')"><span class="ic">♛</span>Puchar</button>
     <button data-tab="multi" aria-pressed="false" onclick="showTab('multi')"><span class="ic">♟♟</span>Multi</button>
@@ -1236,7 +1309,7 @@ function enterApp(){
 }
 function showTab(tab){
   currentTab=tab;
-  ["biuro","sklad","tabela","puchar","multi","gazeta"].forEach(function(t){
+  ["biuro","sklad","transfery","tabela","puchar","multi","gazeta"].forEach(function(t){
     el("tab-"+t).classList.toggle("hidden",t!==tab)});
   document.querySelectorAll(".bottomnav button").forEach(function(b){
     b.setAttribute("aria-pressed",b.dataset.tab===tab?"true":"false")});
@@ -1249,7 +1322,8 @@ function showHelp(){
    '<div><b>1. Tydzień</b><p>W Biurze wybierz trening, bilety, akcję dla kibiców i ewentualny „prezent” dla sędziego. Potem kliknij GRAJ MECZ.</p></div>'+
    '<div><b>2. Mecz</b><p>Cztery kwarty. Przed każdą możesz zmienić taktykę. Czytaj raport zwiadowcy — dobra kontra daje przewagę.</p></div>'+
    '<div><b>3. Kibice</b><p>Nastrój trybun zależy od wyniku i twoich akcji. Wysoka porażka w niskiej lidze = burda, policja, kary. Wygrana = doping i pełna hala.</p></div>'+
-   '<div><b>4. Skład</b><p>W zakładce Skład wybierasz startową piątkę (kliknij zawodnika), kupujesz wolnych agentów i zwalniasz słabe ogniwa.</p></div>'+
+   '<div><b>4. Skład</b><p>W zakładce Skład wybierasz startową piątkę (kliknij zawodnika i innego, aby ich zamienić).</p></div>'+
+   '<div><b>4a. Transfery ⇄</b><p>Wielki przycisk TRANSFERY na dole ekranu. Kupowanie w 3 krokach: 1) wybierz zawodnika z rynku albo wolnych agentów, 2) dotknij NEGOCJUJ, 3) ustaw kwotę suwakiem i złóż ofertę — najpierw klubowi, potem zawodnikowi. Tam też skauting, Twoje oferty i sprzedaż zawodników.</p></div>'+
    '<div><b>5. Format ligi</b><p>Jak w polskich ligach: sezon jesień–wiosna (np. 1996/97), 10 drużyn i 18 kolejek ligowych — 9 jesienią i 9 rewanżów wiosną, każdy z każdym u siebie i na wyjeździe. Puchar Polski i europejskie puchary grają między kolejkami i nie liczą się do 18 kolejek. Po sezonie rok rośnie o 1, zawodnicy starzeją się o rok, a kontrakty i sponsor są odnawiane.</p></div>'+
    '<div><b>5a. Awans i Europa</b><p>2 pierwsze drużyny awansują, 2 ostatnie spadają (poza najniższą ligą). Puchar Polski ma losowanie każdej rundy. Najlepszy zespół I ligi i zdobywca pucharu grają w europejskich pucharach — zagranicznych klubów nie da się wybrać, można je tylko pokonać.</p></div>'+
    '<div><b>5b. Skład i widok meczu</b><p>W zakładce Skład dotknij zawodnika i innego, aby zamienić ich miejscami na boisku (albo przeciągnij kartę). Mecz oglądasz jak transmisję: tablica wyników z herbami, trybuny, transparenty i parkiet. Hala rośnie z ligą i ulepszeniami — w Biurze zobaczysz podgląd kolejnego poziomu. Jakość widoku zmienisz w ustawieniach w zakładce Biuro.</p></div>'+
@@ -1273,6 +1347,12 @@ function renderHeader(){
     '<span class="chip">'+esc(seasonDateShort())+"</span>"+
     '<span class="chip">Kibice <b>'+Math.round(G.fans.mood)+"/100</b></span>"+
     '<span class="chip">Bilans <b>'+myTeam().W+"–"+myTeam().L+"</b></span>";
+  var tb=el("transferBadge");
+  if(tb){
+    var nOff=(G.market&&G.market.list)?G.market.list.filter(function(x){return x.price<=G.budget}).length:0;
+    tb.textContent=nOff;tb.classList.toggle("hidden",!nOff);
+    tb.title=nOff+" ofert na Twoją kieszeń";
+  }
   el("appFooter").textContent=G.club.name+" • "+(G.club.region||"")+" • "+(G.club.hall||LEVELS[G.level].hall)+
     " • © 2026 Kamil Jedliński (deweloper i administrator) • wersja 1.2.0";
 }
@@ -1351,6 +1431,9 @@ function renderBiuro(){
       html+='<button class="bigbtn" onclick="startMatch()">Graj mecz ▸</button>';
     html+="</section>";
   }
+  html+='<button class="bigbtn transfer-cta" onclick="showTab(\'transfery\')">⇄ Transfery — kup zawodnika'+
+    (G.market&&G.market.list?' ('+G.market.list.length+' ofert)':"")+'</button>'+
+    '<p class="small" style="text-align:center;margin-top:2px">Rynek, wolni agenci za darmo, skauting i sprzedaż zawodników — wszystko w jednym miejscu.</p>';
   html+=leagueFormatHTML();
   if(G.multi&&G.multi.humans.length){
     var waiting=G.multi.humans.filter(function(h){return !h.decided});
@@ -1512,17 +1595,10 @@ function renderSklad(){
        '<button class="btn y" style="min-height:40px;padding:6px 10px" onclick="event.stopPropagation();quickToFive(\''+p.id+'\')">⬆ Do piątki</button>'+
        '<button class="btn r" style="min-height:40px;padding:6px 10px" onclick="event.stopPropagation();releasePlayer(\''+p.id+'\')">Zwolnij (oszczędność '+zl(p.wage)+"/tydz.)</button></div>")}).join("")+
    "</section>";
-  html+='<section class="card"><h2>Wolni <span class="c">agenci</span></h2>'+
-   '<p class="small" style="margin-top:0">Chłopaki z okolicznych wsi i byli ligowcy. Podpis kosztuje, pensja co tydzień. Skład max 12 zawodników (teraz '+G.squad.length+").</p>"+
-   (G.freeAgents.length?G.freeAgents.map(function(p,i){
-     return '<div class="player" style="cursor:default"><span class="num">'+esc(p.pos)+'</span><span class="info"><b>'+esc(p.name)+"</b> "+
-     '<span class="tag c">'+esc(POSPL[p.pos])+'</span>'+
-     '<span class="meta" style="display:block">wiek '+p.age+" • podpis "+zl(p.signCost)+" • pensja "+zl(p.wage)+"/tydz.</span>"+
-     '<span class="bars">'+barHTML("rzut",p.rzut)+barHTML("obrona",p.obrona)+barHTML("zbiórka",p.zbiorka)+barHTML("kondycja",p.kondycja)+"</span></span>"+
-     '<span class="ovr"><b>'+overall(p)+'</b><span>siła</span></span></div>'+
-     '<div class="rowbtns" style="margin:0 0 8px"><button class="btn y" '+(G.budget<p.signCost||G.squad.length>=12?"disabled":"")+
-     ' onclick="signPlayer('+i+')">Podpisz kontrakt za '+zl(p.signCost)+"</button></div>"}).join("")
-   :'<p class="small">Brak wolnych agentów w tym tygodniu. Nowi pojawią się po meczu.</p>')+"</section>";
+  html+='<section class="card" style="border-color:var(--magenta)"><h2>Wolni agenci i <span class="m">transfery</span></h2>'+
+   '<p class="small" style="margin-top:0">Kupowanie zawodników ma teraz własną zakładkę <b>TRANSFERY ⇄</b> na dole ekranu: '+
+   'rynek, wolni agenci za darmo, skauting, Twoje oferty i sprzedaż zawodników. Skład max 12 zawodników (teraz '+G.squad.length+").</p>"+
+   '<button class="bigbtn transfer-cta" onclick="showTab(\'transfery\')">⇄ Idź do transferów</button></section>';
   el("tab-sklad").innerHTML=html;
 }
 function swapPlayers(a,b){
@@ -1697,6 +1773,7 @@ function renderAll(){
   if(!G)return;renderHeader();
   if(currentTab==="biuro")renderBiuro();
   else if(currentTab==="sklad")renderSklad();
+  else if(currentTab==="transfery")renderTransfery();
   else if(currentTab==="tabela")renderTabela();
   else if(currentTab==="puchar")renderPuchar();
   else if(currentTab==="multi")renderMulti();
@@ -5131,7 +5208,7 @@ function openWhatsNew(){
   openOverlay('<section class="card" style="margin-top:16px"><h2>✨ Co nowego <span class="y">w wersji 1.2.0</span></h2>'
    +'<p class="small" style="margin-top:0">Deweloper i administrator: <b>Kamil Jedliński</b>. Bez reklam, jak zawsze — tylko dobrowolny grosz do garnka kibiców.</p>'
    +'<div class="how">'
-   +'<div><b>🕵 Skauting i rynek transferowy</b><p>W niższych ligach zawodników przyprowadza wuefista, bogatsze kluby mają własnych skautów. Okienko transferowe od darmowych wolnych agentów po gwiazdy z perspektywą NBA, negocjacje z klubem i zawodnikiem, ambicje graczy, kontrakty, klauzule i budżet płacowy z ostrzeżeniami.</p></div>'
+   +'<div><b>🕵 Skauting i rynek transferowy</b><p>W niższych ligach zawodników przyprowadza wuefista, bogatsze kluby mają własnych skautów. Wszystko w wielkiej zakładce <b>TRANSFERY ⇄</b> na dole ekranu: rynek, wolni agenci za darmo, skauting, Twoje oferty i sprzedaż zawodników. Kupowanie w 3 krokach — wybierz gracza, dotknij NEGOCJUJ, ustaw kwotę suwakiem.</p></div>'
    +'<div><b>📅 Prawdziwy kalendarz ligi</b><p>Sezon jesień–wiosna (1996/97, 1997/98…), 10 drużyn i 18 kolejek ligowych, Puchar Polski i Europa między kolejkami. Kariera bez limitu sezonów: zawodnicy starzeją się, kończą kariery (niektórzy trzymają formę do czterdziestki), a młodzi przychodzą ze szkółki i podwórka.</p></div>'
    +'<div><b>📺 Nowy widok meczu</b><p>Grafika jak z transmisji i gry menadżerskiej: tablica wyników z herbami i nazwami klubów, wynik i kwarta, trybuny w barwach obu drużyn, transparenty klubowe, ławki rezerwowych, kosz z zegarem 24, parkiet z połyskiem i niebieskimi strefami, zawodnicy w strojach z numerami ustawieni do rzutu sędziowskiego, a na dole hasło kibiców gospodarzy.</p></div>'
    +'<div><b>🏟 Hala rośnie z klubem</b><p>Im wyżej awansujesz i więcej zainwestujesz w ulepszenia, tym lepsza hala: sala gimnastyczna z drewnianymi ławkami i ręcznie malowanymi transparentami, potem krzesełka, elektroniczna tablica, bandy LED, górny pierścień trybun i wielka arena europejska. W Biurze zobaczysz podgląd kolejnego poziomu.</p></div>'
@@ -5185,7 +5262,8 @@ var CONTRACT_TYPES=[
  "kontrakt zawodowy",
  "kontrakt zawodowy z premiami i klauzulą NBA"
 ];
-var marketUI={sort:"priceAsc",pos:"all"};
+var marketUI={sort:"priceAsc",pos:"all",tab:"rynek",maxPrice:null,age:"all"};
+var pendingSale=null;
 var neg=null;
 
 function ensurePlayerM(p){
@@ -5335,6 +5413,7 @@ function ensureMarket(){
   if(!m.youth)m.youth=genYouth();
   if(!m.list||!m.list.length)m.list=genMarket();
   if(m.demand===undefined)m.demand=null;
+  if(!m.offers)m.offers=[];
   if(m.farewell===undefined)m.farewell=null;
   if(m.youthCoach==null)m.youthCoach=0;
   (G.squad||[]).concat(G.freeAgents||[]).concat(m.list||[]).concat(m.youth||[])
@@ -5374,78 +5453,331 @@ function refreshMarketManual(){
 }
 function setMarketSort(v){marketUI.sort=v;sClick();renderAll()}
 function setMarketPos(v){marketUI.pos=v;sClick();renderAll()}
-function marketCard(p){
-  var afford=G.budget>=p.price;
-  return '<div class="player" style="cursor:default"><span class="num">'+esc(p.pos)+'</span>'
-    +'<span class="info"><b>'+esc(p.name)+'</b> '
-    +(p.price===0?'<span class="tag g">ZA DARMO</span>':'<span class="tag y">'+zl(p.price)+'</span>')
-    +(p.ambition==="nba"?'<span class="tag m">perspektywa NBA</span>':"")
-    +(p.age<=20?'<span class="tag c">talent</span>':"")
-    +'<span class="meta" style="display:block">'+esc(POSPL[p.pos])+" • "+p.height+" cm • wiek "+p.age
-    +" • siła "+shownOvr(p)+" • potencjał "+shownPot(p)+"</span>"
-    +'<span class="meta" style="display:block">klub: <b>'+esc(p.clubName)+"</b>"
-    +(p.clubCity&&p.clubCity!=="—"?" ("+esc(p.clubCity)+")":"")
-    +" • forma "+Math.round(p.forma)+" • morale "+Math.round(p.morale)+"</span>"
-    +'<span class="meta" style="display:block">oczekuje: pensja '+zl(p.wageAsk)+"/tydz. • kontrakt "
-    +p.contractAsk+" lat"+(p.clauseAsk?" • klauzula "+zl(p.clauseAsk):"")+"</span>"
-    +'<span class="meta" style="display:block">🎯 '+esc(AMBITIONS[p.ambition])+"</span>"
-    +'<span class="bars">'+barHTML("rzut",p.rzut)+barHTML("obrona",p.obrona)
-    +barHTML("zbiórka",p.zbiorka)+barHTML("kondycja",p.kondycja)+"</span></span>"
-    +'<span class="ovr"><b>'+shownOvr(p)+'</b><span>siła</span></span></div>'
-    +'<div class="rowbtns" style="margin:0 0 10px">'
-    +'<button class="btn" onclick="openScoutReport(\''+p.id+'\')">🔍 Raport skauta</button>'
-    +'<button class="btn y" '+(G.squad.length>=12?"disabled":"")
-    +' onclick="startNegotiation(\''+p.id+'\')">🤝 Negocjuj'+(afford?"":" (brak kasy na cenę)")+"</button></div>";
+function setTransferTab(v){marketUI.tab=v;sClick();renderAll();window.scrollTo({top:0,behavior:"instant"})}
+function setMarketAge(v){marketUI.age=v;sClick();renderAll()}
+function setMarketMaxPrice(v){
+  var n=Number(v);
+  marketUI.maxPrice=(isNaN(n)||n>=marketMaxPriceCap())?null:n;
+  renderAll();
 }
-function marketHTML(){
-  ensureMarket();
-  var s=scoutLevel(),sc=SCOUTS[s],cost=scoutUpgradeCost();
-  var wages=squadWages(),limit=wageBudgetLimit();
-  var pct=clamp(Math.round(wages/limit*100),0,140);
-  var list=G.market.list.filter(function(p){return marketUI.pos==="all"||p.pos===marketUI.pos});
+function marketMaxPriceCap(){
+  var mx=0;
+  (G.market.list||[]).forEach(function(p){if(p.price>mx)mx=p.price});
+  (G.freeAgents||[]).forEach(function(p){if((p.signCost||0)>mx)mx=p.signCost});
+  return Math.max(500,Math.ceil(mx/100)*100);
+}
+function starsHTML(pot){
+  var n=clamp(Math.round((pot-38)/11),1,5),out="";
+  for(var i=1;i<=5;i++)out+='<span class="'+(i<=n?"":"off")+'">★</span>';
+  return '<span class="stars" aria-label="potencjał '+n+' na 5 gwiazdek">'+out+"</span>";
+}
+var AVATAR_COLORS=["#c2187a","#1565c0","#2e7d32","#e65100","#6a1b9a","#00838f","#ad1457","#4527a0"];
+function playerInitials(name){
+  var words=String(name).replace(/[„"”«»]/g," ").split(/\s+/).filter(function(w){
+    return w&&!/^[„"”]/.test(w)&&w.length>1||/^[A-ZĄĆĘŁŃÓŚŹŻ]$/.test(w)});
+  var clean=String(name).split(/\s+/).filter(function(w){return !/^[„"«]/.test(w)});
+  if(clean.length>=2)return (clean[0][0]+clean[clean.length-1][0]).toUpperCase();
+  return initials(name);
+}
+function avatarColor(name){
+  var h=0;for(var i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;
+  return AVATAR_COLORS[h%AVATAR_COLORS.length];
+}
+function transferCard(p){
+  var afford=G.budget>=p.price,full=G.squad.length>=12;
+  return '<article class="tcard'+(p.price===0?" free":"")+'">'
+    +'<div class="top"><span class="tavatar" style="background:'+avatarColor(p.name)+'">'+esc(playerInitials(p.name))+"</span>"
+    +'<span class="who"><b>'+esc(p.name)+"</b>"
+    +"<span>"+esc(p.pos)+" • "+esc(POSPL[p.pos])+" • "+p.age+" lat • "+p.height+" cm</span>"
+    +"<span style=\"display:block\">klub: <b style=\"font-size:14px;font-family:inherit;text-transform:none;display:inline\">"
+    +esc(p.clubName)+"</b>"+(p.clubCity&&p.clubCity!=="—"?" ("+esc(p.clubCity)+")":"")+"</span></span>"
+    +'<span class="pricebox'+(p.price===0?" free":"")+'"><b>'+(p.price===0?"ZA DARMO":zl(p.price))+"</b>"
+    +"<span>"+(p.price===0?"wolny agent":"cena transferu")+"</span></span></div>"
+    +'<div class="tgrid">'
+    +"<div><span>Siła</span><b>"+shownOvr(p)+"</b></div>"
+    +"<div><span>Potencjał</span>"+starsHTML(p.potential)+"<b style=\"display:block;font-size:14px\">"+shownPot(p)+"</b></div>"
+    +"<div><span>Pensja / tydz.</span><b>"+zl(p.wageAsk)+"</b></div>"
+    +"</div>"
+    +'<p class="small" style="margin:6px 0 0">🎯 '+esc(AMBITIONS[p.ambition])
+    +(p.ambition==="nba"?' <span class="tag m">perspektywa NBA</span>':"")
+    +(p.age<=20?' <span class="tag c">młody talent</span>':"")
+    +" • kontrakt ok. "+p.contractAsk+" lat"
+    +(p.clauseAsk?" • klauzula wykupu "+zl(p.clauseAsk):"")
+    +(!afford?' • <b style="color:var(--red)">cena wyższa niż Twoja kasa ('+zl(G.budget)+") — negocjuj w dół</b>":"")
+    +"</p>"
+    +'<span class="bars">'+barHTML("rzut",p.rzut)+barHTML("obrona",p.obrona)
+    +barHTML("zbiórka",p.zbiorka)+barHTML("kondycja",p.kondycja)+"</span>"
+    +'<div class="tbtns">'
+    +'<button class="btn" onclick="openScoutReport(\''+p.id+'\')">👁 Zobacz</button>'
+    +'<button class="btn y neg" '+(full?"disabled":"")
+    +' onclick="startNegotiation(\''+p.id+'\')">🤝 Negocjuj</button></div>'
+    +(full?'<p class="warn" style="margin:8px 0 0">Skład pełny (12). Sprzedaj lub zwolnij kogoś w zakładce „Sprzedaj”.</p>':"")
+    +"</article>";
+}
+function freeAgentCard(p,i){
+  var full=G.squad.length>=12,afford=G.budget>=p.signCost;
+  ensurePlayerM(p);
+  return '<article class="tcard free">'
+    +'<div class="top"><span class="tavatar" style="background:'+avatarColor(p.name)+'">'+esc(playerInitials(p.name))+"</span>"
+    +'<span class="who"><b>'+esc(p.name)+"</b>"
+    +"<span>"+esc(p.pos)+" • "+esc(POSPL[p.pos])+" • "+p.age+" lat • "+p.height+" cm</span>"
+    +"<span style=\"display:block\">wolny agent z okolicy — bez klubu, podpis od ręki</span></span>"
+    +'<span class="pricebox"><b>'+zl(p.signCost)+'</b><span>koszt podpisu</span></span></div>'
+    +'<div class="tgrid">'
+    +"<div><span>Siła</span><b>"+overall(p)+"</b></div>"
+    +"<div><span>Potencjał</span>"+starsHTML(p.potential)+"<b style=\"display:block;font-size:14px\">"+p.potential+"</b></div>"
+    +"<div><span>Pensja / tydz.</span><b>"+zl(p.wage)+"</b></div>"
+    +"</div>"
+    +'<p class="small" style="margin:6px 0 0">🎯 '+esc(AMBITIONS[p.ambition])
+    +(!afford?' • <b style="color:var(--red)">nie stać Cię na podpis (kasa: '+zl(G.budget)+")</b>":"")+"</p>"
+    +'<span class="bars">'+barHTML("rzut",p.rzut)+barHTML("obrona",p.obrona)
+    +barHTML("zbiórka",p.zbiorka)+barHTML("kondycja",p.kondycja)+"</span>"
+    +'<div class="tbtns"><button class="btn y neg" style="flex:1" '
+    +(!afford||full?"disabled":"")+' onclick="signPlayer('+i+')">✍ Podpisz za '+zl(p.signCost)+"</button></div>"
+    +(full?'<p class="warn" style="margin:8px 0 0">Skład pełny (12). Sprzedaj lub zwolnij kogoś w zakładce „Sprzedaj”.</p>':"")
+    +"</article>";
+}
+function filterMarketList(list){
+  var out=list.filter(function(p){
+    if(marketUI.pos!=="all"&&p.pos!==marketUI.pos)return false;
+    if(marketUI.maxPrice!=null&&p.price>marketUI.maxPrice)return false;
+    if(marketUI.age==="young"&&p.age>21)return false;
+    if(marketUI.age==="prime"&&(p.age<22||p.age>28))return false;
+    if(marketUI.age==="vet"&&p.age<29)return false;
+    return true;
+  });
   var sorts={priceAsc:function(a,b){return a.price-b.price},
     priceDesc:function(a,b){return b.price-a.price},
     pot:function(a,b){return b.potential-a.potential},
     age:function(a,b){return a.age-b.age},
     ovr:function(a,b){return overall(b)-overall(a)}};
-  list=list.slice().sort(sorts[marketUI.sort]||sorts.priceAsc);
-  var html='<section class="card" style="border-color:var(--magenta)"><h2>🕵 Skaut i <span class="m">rynek transferowy</span></h2>'
-    +'<p class="small" style="margin-top:0"><b>'+esc(sc.name)+"</b> (poziom "+(s+1)+"/4"
-    +(sc.wage?", pensja skauta "+zl(sc.wage)+"/tydz.":", pracuje za herbatę i wdzięczność")+"). "
-    +esc(sc.desc)+"</p>"
-    +'<div class="rowbtns">'
-    +(cost!=null?'<button class="btn y" '+(G.budget<cost?"disabled":"")+' onclick="upgradeScout()">⬆ Lepszy skaut: '
-      +esc(SCOUTS[s+1].short)+" ("+zl(cost)+")</button>":"")
-    +'<button class="btn" onclick="refreshMarketManual()">🔄 Wyślij skauta w teren (nowa lista)</button></div>'
-    +'<h3 style="font-size:20px;text-transform:uppercase;margin:14px 0 4px">Budżet płacowy</h3>'
+  return out.slice().sort(sorts[marketUI.sort]||sorts.priceAsc);
+}
+function transferFiltersHTML(){
+  var cap=marketMaxPriceCap();
+  var val=marketUI.maxPrice==null?cap:Math.min(marketUI.maxPrice,cap);
+  return '<div class="poschips" role="group" aria-label="Filtr pozycji">'
+    +[["all","Wszyscy"]].concat(POS.map(function(x){return [x,x]})).map(function(o){
+      return '<button aria-pressed="'+(marketUI.pos===o[0])+'" onclick="setMarketPos(\''+o[0]+'\')">'
+        +o[1]+(o[0]==="all"?"":"<br><small style=\"font-weight:400\">"+esc(POSPL[o[0]])+"</small>")+"</button>";
+    }).join("")+"</div>"
+    +'<div class="filtergrid">'
+    +'<div><label class="f" for="mMaxPrice" style="margin-top:4px">Maks. cena: <b id="mMaxPriceLbl">'
+    +(marketUI.maxPrice==null?"bez limitu":"do "+zl(marketUI.maxPrice))+"</b></label>"
+    +'<input type="range" id="mMaxPrice" min="0" max="'+cap+'" step="50" value="'+val+'" '
+    +'oninput="document.getElementById(\'mMaxPriceLbl\').textContent=Number(this.value)>='+cap
+    +' ? \'bez limitu\' : \'do \'+Number(this.value).toLocaleString(\'pl-PL\')+\' zł\'" '
+    +'onchange="setMarketMaxPrice(this.value)" aria-label="Maksymalna cena transferu"></div>'
+    +'<div><label class="f" for="mAge" style="margin-top:4px">Wiek</label>'
+    +'<select id="mAge" onchange="setMarketAge(this.value)">'
+    +[["all","Dowolny wiek"],["young","Młodzi — do 21 lat"],["prime","W sile wieku — 22–28 lat"],
+      ["vet","Weterani — 29+ lat"]]
+      .map(function(o){return '<option value="'+o[0]+'"'+(marketUI.age===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")
+    +"</select></div>"
+    +'<div><label class="f" for="mSort" style="margin-top:4px">Sortowanie</label>'
+    +'<select id="mSort" onchange="setMarketSort(this.value)">'
+    +[["priceAsc","Od najtańszych"],["priceDesc","Od najdroższych"],["ovr","Najlepsi (siła)"],
+      ["pot","Największy potencjał"],["age","Najmłodsi"]]
+      .map(function(o){return '<option value="'+o[0]+'"'+(marketUI.sort===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")
+    +"</select></div></div>";
+}
+function transferBudgetHTML(){
+  var wages=squadWages(),limit=wageBudgetLimit();
+  var pct=clamp(Math.round(wages/limit*100),0,140);
+  return '<div class="budgetgrid">'
+    +'<div class="b"><span>💰 Budżet transferowy (kasa klubu)</span><b class="'+(G.budget<0?"neg":"")+'">'
+    +zl(G.budget)+"</b></div>"
+    +'<div class="b"><span>👥 Skład</span><b>'+G.squad.length+" / 12</b></div></div>"
+    +'<label class="f" style="margin-bottom:4px">Budżet płacowy: '+zl(wages)+" / "+zl(limit)+" zł/tydz. ("+pct+"%)</label>"
     +'<div class="meter"><i style="width:'+Math.min(100,pct)+'%;background:'
     +(pct>100?"var(--red)":pct>85?"var(--yellow)":"var(--green)")+'"></i></div>'
-    +'<div class="meterlbl"><span>PENSJE '+zl(wages)+'/TYDZ.</span><span>'+pct+'% LIMITU</span><span>LIMIT '+zl(limit)+'</span></div>'
-    +(pct>100?'<p class="warn">⚠ Przekraczasz budżet płacowy! Sponsor i bilety tego nie udźwigną — zwolnij kogoś albo wygrywaj i podnoś frekwencję.</p>'
-      :pct>85?'<p class="small warn">Budżet płacowy prawie pełny. Drogi transfer może zachwiać kasą klubu.</p>'
-      :'<p class="small">Umowy w tej lidze: <b>'+esc(CONTRACT_TYPES[G.level])+'</b>. Pensje schodzą z budżetu co tydzień.</p>')
-    +(G.market.demand?demandHTML():"")
-    +'<h3 style="font-size:20px;text-transform:uppercase;margin:14px 0 6px">Okienko transferowe ('+list.length+')</h3>'
-    +'<label class="f" for="mSort">Sortowanie</label>'
-    +'<select id="mSort" onchange="setMarketSort(this.value)">'
-    +[["priceAsc","Cena: od darmowych do najdroższych"],["priceDesc","Cena: od najdroższych"],
-      ["pot","Potencjał: najwyższy"],["age","Wiek: najmłodsi"],["ovr","Siła: najsilniejsi"]]
-      .map(function(o){return '<option value="'+o[0]+'"'+(marketUI.sort===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")
-    +'</select>'
-    +'<label class="f" for="mPos">Pozycja</label>'
-    +'<select id="mPos" onchange="setMarketPos(this.value)">'
-    +'<option value="all"'+(marketUI.pos==="all"?" selected":"")+'>Wszystkie pozycje</option>'
-    +POS.map(function(pos){return '<option value="'+pos+'"'+(marketUI.pos===pos?" selected":"")+">"
-      +pos+" — "+esc(POSPL[pos])+"</option>"}).join("")
-    +'</select>'
-    +(G.squad.length>=12?'<p class="warn">Skład pełny (12 zawodników). Zwolnij kogoś, zanim kupisz kolejnego.</p>':"")
-    +'<div style="margin-top:12px">'
-    +(list.length?list.map(marketCard).join("")
-      :'<p class="small">Brak zawodników dla tego filtra. Zmień pozycję albo wyślij skauta w teren.</p>')
-    +"</div></section>";
-  html+=youthHTML()+contractsHTML();
+    +(pct>100?'<p class="warn">⚠ Pensje przekraczają limit płacowy! Sprzedaj lub zwolnij kogoś, zanim kupisz kolejnego.</p>'
+      :pct>85?'<p class="small warn">Budżet płacowy prawie pełny — uważaj z pensją nowego zawodnika.</p>'
+      :'<p class="small">Umowy w tej lidze: <b>'+esc(CONTRACT_TYPES[G.level])+'</b>. Pensje schodzą z kasy co tydzień.</p>');
+}
+function scoutTabHTML(){
+  var s=scoutLevel(),sc=SCOUTS[s],cost=scoutUpgradeCost();
+  var refreshCost=Math.round(LEVELS[G.level].wage*1.2/10)*10;
+  return '<section class="card" style="border-color:var(--magenta)"><h2>🕵 Skauting</h2>'
+    +'<p style="margin-top:0"><b>'+esc(sc.name)+"</b> (poziom "+(s+1)+"/4"
+    +(sc.wage?", pensja skauta "+zl(sc.wage)+"/tydz.":", pracuje za herbatę i wdzięczność")+").</p>"
+    +"<p class=\"small\">"+esc(sc.desc)+"</p>"
+    +'<p class="small">Lepszy skaut = dokładniejsze oceny siły i potencjału oraz drożsi zawodnicy na rynku '
+    +"(gwiazdy, perspektywa NBA). Lista rynku odświeża się sama co dwa tygodnie — albo wyślij skauta od razu.</p>"
+    +'<div class="tbtns">'
+    +(cost!=null?'<button class="btn y neg" '+(G.budget<cost?"disabled":"")+' onclick="upgradeScout()">⬆ Lepszy skaut: '
+      +esc(SCOUTS[s+1].short)+" ("+zl(cost)+")</button>"
+      :'<button class="btn" disabled>Najlepszy dział skautingu ✓</button>')
+    +'<button class="btn" '+(G.budget<refreshCost?"disabled":"")
+    +' onclick="refreshMarketManual()">🔄 Nowa lista rynku ('+zl(refreshCost)+")</button></div>"
+    +"</section>"+youthHTML();
+}
+function offersTabHTML(){
+  var offers=(G.market.offers||[]).slice().reverse();
+  var html="";
+  if(G.market.demand)html+=demandHTML();
+  html+='<section class="card"><h2>📨 Moje <span class="y">oferty</span></h2>';
+  if(neg){
+    var p=negPlayer();
+    if(p)html+='<div class="speech"><b>Trwają negocjacje:</b> '+esc(p.name)
+      +" ("+(neg.stage==="club"?"rozmowa z klubem "+esc(p.clubName):"rozmowa z zawodnikiem")+"). "
+      +'<button class="btn y" style="margin-left:6px" onclick="renderNegotiation()">Wróć do stołu 🤝</button></div>';
+  }
+  if(offers.length){
+    html+=offers.map(function(o){
+      var tag=o.result==="przyjęta"?' <span class="tag g">przyjęta ✓</span>'
+        :o.result==="kontroferta"?' <span class="tag y">kontroferta</span>'
+        :' <span class="tag r">'+esc(o.result)+"</span>";
+      return '<div class="kv"><span><b>'+esc(o.name)+"</b> "+tag
+        +'<span class="small" style="display:block">'+esc(o.detail)+" • "+esc(o.when)+"</span></span>"
+        +"<b>"+esc(o.amount)+"</b></div>";
+    }).join("");
+  }else{
+    html+='<p class="small">Nie złożyłeś jeszcze żadnej oferty. Idź do zakładki <b>Rynek</b>, wybierz zawodnika '
+      +'i dotknij wielkiego przycisku <b>NEGOCJUJ</b> — Twoje oferty i odpowiedzi klubów pojawią się tutaj.</p>'
+      +'<button class="bigbtn" onclick="setTransferTab(\'rynek\')">Pokaż rynek ▸</button>';
+  }
+  html+="</section>"+contractsHTML();
   return html;
 }
+function sellValue(p){return Math.max(50,marketPrice(p,G.level))}
+function sellTabHTML(){
+  var rows=G.squad.slice().sort(function(a,b){return sellValue(b)-sellValue(a)});
+  return '<section class="card"><h2>💸 Sprzedaj <span class="y">zawodnika</span></h2>'
+    +'<p class="small" style="margin-top:0">Sprzedaż = kasa do budżetu i jedna pensja mniej co tydzień. '
+    +'Zwolnienie = tylko oszczędność na pensji. Skład nie może zejść poniżej 8 zawodników (teraz '
+    +G.squad.length+").</p>"
+    +rows.map(function(p){
+      ensurePlayerM(p);
+      var val=sellValue(p),minSquad=G.squad.length<=8;
+      return '<article class="tcard"><div class="top">'
+        +'<span class="tavatar" style="background:'+avatarColor(p.name)+'">'+esc(playerInitials(p.name))+"</span>"
+        +'<span class="who"><b>'+esc(p.name)+"</b>"
+        +"<span>"+esc(p.pos)+" • "+esc(POSPL[p.pos])+" • "+p.age+" lat"
+        +(p.starter?" • startowa piątka":" • ławka")
+        +(p.injured?' • <span class="tag r">uraz '+p.injured+" tyg.</span>":"")+"</span>"
+        +"<span style=\"display:block\">pensja "+zl(p.wage)+"/tydz. • kontrakt "+p.contractYears+" lat"
+        +(p.clause?" • klauzula "+zl(p.clause):"")+"</span></span>"
+        +'<span class="pricebox"><b>ok. '+zl(val)+'</b><span>wartość rynkowa</span></span></div>'
+        +'<div class="tgrid"><div><span>Siła</span><b>'+overall(p)+"</b></div>"
+        +"<div><span>Potencjał</span>"+starsHTML(p.potential)
+        +"<b style=\"display:block;font-size:14px\">"+p.potential+"</b></div>"
+        +"<div><span>Oszczędność</span><b>"+zl(p.wage)+"/tydz.</b></div></div>"
+        +'<div class="tbtns"><button class="btn y neg" '+(minSquad?"disabled":"")
+        +' onclick="startSale(\''+p.id+'\')">💸 Sprzedaj</button>'
+        +'<button class="btn r" '+(minSquad?"disabled":"")
+        +' onclick="releasePlayer(\''+p.id+'\')">Zwolnij za darmo</button></div></article>';
+    }).join("")
+    +(G.squad.length<=8?'<p class="warn">Masz minimum 8 zawodników — najpierw kup kogoś, potem sprzedawaj.</p>':"")
+    +"</section>";
+}
+function startSale(id){
+  var p=G.squad.find(function(x){return x.id===id});if(!p)return;
+  if(G.squad.length<=8){toast("Nie możesz zejść poniżej 8 zawodników.");return}
+  var buyer=clubFromDb(Math.min(4,G.level+(Math.random()<.4?1:0)));
+  var offer=Math.max(50,Math.round(sellValue(p)*rnd(.8,1.05)/10)*10);
+  pendingSale={id:id,buyer:buyer.name,buyerCity:buyer.city,offer:offer};
+  sClick();
+  openOverlay('<section class="card" style="margin-top:16px"><h2>💸 Oferta za <span class="y">'+esc(p.name)+"</span></h2>"
+    +"<p><b>"+esc(buyer.name)+"</b> ("+esc(buyer.city)+") oferuje <b>"+zl(offer)+"</b> za "
+    +esc(p.name)+" ("+esc(POSPL[p.pos])+", "+p.age+" lat, siła "+overall(p)+").</p>"
+    +'<div class="kv"><span>Twoja kasa po sprzedaży</span><b>'+zl(G.budget+offer)+"</b></div>"
+    +'<div class="kv"><span>Oszczędność na pensji</span><b>'+zl(p.wage)+"/tydz.</b></div>"
+    +'<div class="kv"><span>Skład po sprzedaży</span><b>'+(G.squad.length-1)+" / 12</b></div>"
+    +(p.starter?'<p class="warn">Uwaga: to zawodnik startowej piątki — po sprzedaży piątka ustawi się automatycznie.</p>':"")
+    +'<div class="tbtns"><button class="btn y neg" onclick="confirmSale()">✅ Sprzedaj za '+zl(offer)+"</button>"
+    +'<button class="btn r" onclick="pendingSale=null;closeOverlay()">❌ Odrzuć ofertę</button></div></section>');
+}
+function confirmSale(){
+  if(!pendingSale)return;
+  var p=G.squad.find(function(x){return x.id===pendingSale.id});
+  if(!p){pendingSale=null;closeOverlay();return}
+  var offer=pendingSale.offer,buyer=pendingSale.buyer;
+  pendingSale=null;
+  G.squad=G.squad.filter(function(x){return x.id!==p.id});
+  if(squadSel===p.id)squadSel=null;
+  if(starters().length<5)autoFive();else assignCourtPos();
+  G.budget+=offer;
+  addLedger("Sprzedaż: "+p.name+" do "+buyer,offer);
+  recordOffer(p.name,"sprzedaż do "+buyer,zl(offer),"przyjęta");
+  addNews("Sprzedaż: "+p.name+" do "+buyer,
+    p.name+" odchodzi z "+G.club.name+" za "+zl(offer)+". Kibice żegnają go transparentem, skarbnik liczy pieniądze.","TRANSFER");
+  closeOverlay();sCheer();renderAll();autosaveGame(true);
+  toast(p.name+" sprzedany za "+zl(offer)+". Kasa klubu: "+zl(G.budget)+".");
+}
+function recordOffer(name,detail,amount,result){
+  ensureMarket();
+  G.market.offers.push({name:name,detail:detail,amount:amount,result:result,
+    when:typeof seasonDateShort==="function"?seasonDateShort():""});
+  if(G.market.offers.length>20)G.market.offers=G.market.offers.slice(-20);
+}
+function renderTransfery(){
+  ensureMarket();
+  var freeList=G.market.list.filter(function(p){return p.price===0});
+  var paidList=G.market.list.filter(function(p){return p.price>0});
+  var offersCount=(G.market.offers||[]).length;
+  var tab=marketUI.tab;
+  var html='<section class="card" style="border-color:var(--magenta)">'
+    +'<h2 style="font-size:34px">⇄ <span class="m">Transfery</span></h2>'
+    +'<p class="small" style="margin-top:0">Kupuj, negocjuj i sprzedawaj zawodników. '
+    +"Skaut: <b>"+esc(SCOUTS[scoutLevel()].short)+"</b>.</p>"
+    +transferBudgetHTML()
+    +'<div class="steps3">'
+    +"<div><b>1. Wybierz</b>Zawodnika z rynku albo wolnego agenta za darmo.</div>"
+    +"<div><b>2. Negocjuj</b>Dotknij wielkiego przycisku NEGOCJUJ przy jego karcie.</div>"
+    +"<div><b>3. Ustaw kwotę</b>Suwakiem złóż ofertę klubowi, potem pensję zawodnikowi. Gotowe!</div>"
+    +"</div>"
+    +'<div class="subtabs" role="group" aria-label="Zakładki transferowe">'
+    +[["rynek","🛒 Rynek",paidList.length+" zawodników z klubów"],
+      ["wolni","🆓 Wolni agenci",(freeList.length+G.freeAgents.length)+" bez klubu"],
+      ["skauting","🕵 Skauting",SCOUTS[scoutLevel()].short],
+      ["oferty","📨 Moje oferty",offersCount?offersCount+" złożonych":"brak ofert"],
+      ["sprzedaj","💸 Sprzedaj","Twoi zawodnicy"]]
+      .map(function(o){
+        return '<button aria-pressed="'+(tab===o[0])+'" onclick="setTransferTab(\''+o[0]+'\')">'
+          +o[1]+"<small>"+esc(o[2])+"</small></button>";
+      }).join("")
+    +"</div></section>";
+  if(tab==="rynek"){
+    var list=filterMarketList(paidList);
+    html+='<section class="card"><h2>🛒 Rynek <span class="y">transferowy</span> ('+list.length+")</h2>"
+      +'<p class="small" style="margin-top:0">Zawodnicy z innych klubów — od tanich po gwiazdy. '
+      +"Cena na karcie to cena wywoławcza: suwakiem w negocjacjach możesz zejść niżej.</p>"
+      +transferFiltersHTML()
+      +(list.length?list.map(transferCard).join("")
+        :'<p class="small" style="margin-top:14px">Nikt nie pasuje do filtrów. Podnieś maks. cenę suwakiem, '
+          +'zmień pozycję albo wyślij skauta po nową listę (zakładka Skauting).</p>')
+      +"</section>";
+  }else if(tab==="wolni"){
+    var fl=filterMarketList(freeList);
+    var fa=G.freeAgents.map(function(p,i){return {p:p,i:i}}).filter(function(x){
+      if(marketUI.pos!=="all"&&x.p.pos!==marketUI.pos)return false;
+      if(marketUI.maxPrice!=null&&(x.p.signCost||0)>marketUI.maxPrice)return false;
+      if(marketUI.age==="young"&&x.p.age>21)return false;
+      if(marketUI.age==="prime"&&(x.p.age<22||x.p.age>28))return false;
+      if(marketUI.age==="vet"&&x.p.age<29)return false;
+      return true;
+    });
+    html+='<section class="card" style="border-color:var(--green)"><h2>🆓 Wolni <span class="y">agenci</span> ('
+      +(fl.length+fa.length)+")</h2>"
+      +'<p class="small" style="margin-top:0">Bez klubu, więc <b>bez odstępnego</b> — płacisz tylko pensję '
+      +"(i czasem drobny koszt podpisu). Najtańszy sposób na wzmocnienie składu.</p>"
+      +transferFiltersHTML()
+      +(fl.length||fa.length
+        ?fl.map(transferCard).join("")+fa.map(function(x){return freeAgentCard(x.p,x.i)}).join("")
+        :'<p class="small" style="margin-top:14px">Brak wolnych agentów dla tych filtrów. '
+          +"Nowi pojawiają się co tydzień i po wysłaniu skauta w teren.</p>")
+      +"</section>";
+  }else if(tab==="skauting"){
+    html+=scoutTabHTML();
+  }else if(tab==="oferty"){
+    html+=offersTabHTML();
+  }else{
+    html+=sellTabHTML();
+  }
+  el("tab-transfery").innerHTML=html;
+}
+function marketHTML(){return ""} /* rynek mieszka teraz w zakładce TRANSFERY */
 function youthHTML(){
   var y=G.market.youth||[];
   if(!y.length)return "";
@@ -5477,7 +5809,7 @@ function signYouth(i){
   addNews("Junior z podwórka w "+G.club.name+": "+p.name,
     p.name+" ("+p.age+" lat, "+POSPL[p.pos]+") podpisał pierwszy kontrakt. Mama przyniosła mu kanapki na trening.","SKAUT");
   sCheer();renderAll();autosaveGame(true);
-  toast(p.name+" w drużynie. Daj mu minuty, a urośnie.");
+  toast("✅ "+p.name+" w drużynie. Ustaw go w piątce w zakładce Skład.");
 }
 function contractsHTML(){
   var rows=G.squad.slice().sort(function(a,b){return b.wage-a.wage}).map(function(p){
@@ -5564,8 +5896,8 @@ function openScoutReport(id){
     +'<div class="kv"><span>Lojalność wobec klubu</span><b>'+Math.round(p.loyalty)+"/100</b></div>"
     +"<p>"+esc(p.report||scoutReport(p))+"</p>"
     +'<p class="small">Dokładność raportu zależy od skauta: wuefista zgaduje, dyrektor skautingu wie.</p>'
-    +'<div class="rowbtns"><button class="btn y" onclick="startNegotiation(\''+p.id+'\')">🤝 Negocjuj</button>'
-    +'<button class="btn" onclick="closeOverlay()">Zamknij</button></div></section>');
+    +'<div class="tbtns"><button class="btn y neg" onclick="startNegotiation(\''+p.id+'\')">🤝 Negocjuj i kup</button>'
+    +'<button class="btn" onclick="closeOverlay()">← Wróć do rynku</button></div></section>');
 }
 /* ---------- negocjacje ---------- */
 function startNegotiation(id){
@@ -5580,47 +5912,145 @@ function startNegotiation(id){
   sClick();renderNegotiation();
 }
 function negPlayer(){return neg?G.market.list.find(function(x){return x.id===neg.id}):null}
+function negHintClub(p,offer){
+  if(offer>G.budget)return {cls:"low",txt:"⛔ Tyle nie masz w kasie ("+zl(G.budget)+"). Zjedź suwakiem w dół."};
+  var r=p.price?offer/p.price:1;
+  if(p.clauseAsk&&offer>=p.clauseAsk)
+    return {cls:"high",txt:"✅ Klauzula wykupu — klub nie może odmówić. Zostanie Ci "+zl(G.budget-offer)+"."};
+  if(r<.55)return {cls:"low",txt:"🔴 Bardzo niska oferta ("+Math.round(r*100)+"% ceny) — prezes może się obrazić i zerwać rozmowy."};
+  if(r<.8)return {cls:"mid",txt:"🟡 Niska oferta ("+Math.round(r*100)+"% ceny) — klub pewnie odpowie kontrofertą. Zostanie Ci "+zl(G.budget-offer)+"."};
+  if(r<1)return {cls:"high",txt:"🟢 Rozsądna oferta ("+Math.round(r*100)+"% ceny) — duża szansa, że klub przyjmie. Zostanie Ci "+zl(G.budget-offer)+"."};
+  return {cls:"high",txt:"🟢 Cena wywoławcza albo więcej — klub przyjmie od ręki. Zostanie Ci "+zl(G.budget-offer)+"."};
+}
+function negHintWage(p,wage){
+  var total=squadWages()+wage,limit=wageBudgetLimit(),pct=Math.round(total/limit*100);
+  var r=wage/p.wageAsk;
+  var base="Pensje po podpisie: "+zl(total)+" / "+zl(limit)+" zł/tydz. ("+pct+"% limitu).";
+  if(r<.62)return {cls:"low",txt:"🔴 Dużo poniżej oczekiwań ("+zl(p.wageAsk)+"/tydz.) — agent może zerwać rozmowy. "+base};
+  if(r<.9)return {cls:"mid",txt:"🟡 Poniżej oczekiwań ("+zl(p.wageAsk)+"/tydz.) — spodziewaj się kontroferty. "+base};
+  if(pct>100)return {cls:"mid",txt:"🟡 Pensja dobra dla zawodnika, ale przekraczasz budżet płacowy! "+base};
+  return {cls:"high",txt:"🟢 Pensja na poziomie oczekiwań — duża szansa na podpis. "+base};
+}
+function syncNegSlider(kind){
+  var p=negPlayer();if(!p)return;
+  var range=el(kind==="club"?"negPriceRange":"negWageRange");
+  var num=el(kind==="club"?"negPrice":"negWage");
+  var hint=el("negHint");
+  if(!range||!num)return;
+  var v=Math.max(0,Math.round(Number(range.value)||0));
+  num.value=v;
+  if(hint){
+    var h=kind==="club"?negHintClub(p,v):negHintWage(p,v);
+    hint.className="offerhint "+h.cls;hint.textContent=h.txt;
+  }
+}
+function syncNegNumber(kind){
+  var range=el(kind==="club"?"negPriceRange":"negWageRange");
+  var num=el(kind==="club"?"negPrice":"negWage");
+  if(!range||!num)return;
+  var v=Math.max(0,Math.round(Number(num.value)||0));
+  range.value=Math.min(v,Number(range.max));
+  syncNegSlider(kind);
+  num.value=v;
+}
+function setNegAmount(kind,v){
+  var range=el(kind==="club"?"negPriceRange":"negWageRange");
+  var num=el(kind==="club"?"negPrice":"negWage");
+  if(!range||!num)return;
+  range.value=Math.min(v,Number(range.max));num.value=v;
+  syncNegSlider(kind);num.value=v;sClick();
+}
 function renderNegotiation(){
   var p=negPlayer();if(!p){closeOverlay();return}
-  var html='<section class="card" style="margin-top:16px"><h2>🤝 Negocjacje: <span class="y">'+esc(p.name)+"</span></h2>"
-    +'<p class="small" style="margin-top:0">'+esc(POSPL[p.pos])+" • "+p.height+" cm • wiek "+p.age
-    +" • siła "+shownOvr(p)+" • potencjał "+shownPot(p)+" • klub: "+esc(p.clubName)+"</p>"
-    +"<p>"+esc(neg.msg)+"</p>";
-  if(neg.stage==="club"){
-    html+='<label class="f" for="negPrice">Twoja oferta za transfer (zł) — cena wywoławcza '+zl(p.price)
-      +(p.clauseAsk?", klauzula "+zl(p.clauseAsk):"")+"</label>"
-      +'<input type="number" id="negPrice" min="0" step="10" value="'
-      +(neg.counterPrice||Math.round(p.price*.8/10)*10)+'">'
-      +'<p class="small">Budżet klubu: <b>'+zl(G.budget)+'</b>. Za niska oferta obrazi prezesa — '
-      +'trzy rundy i wstaje od stołu. Lojalność zawodnika wobec klubu: '+Math.round(p.loyalty)+"/100.</p>"
-      +'<div class="rowbtns"><button class="btn y" onclick="submitClubOffer()">Złóż ofertę klubowi</button>'
-      +'<button class="btn r" onclick="neg=null;closeOverlay()">Odejdź od stołu</button></div>';
+  var free=p.price===0;
+  var stepClub=neg.stage==="club";
+  var html='<section class="card" style="margin-top:16px;border-color:var(--magenta)">'
+    +'<h2>🤝 Negocjacje: <span class="y">'+esc(p.name)+"</span></h2>"
+    +'<div class="negsteps">'
+    +'<div class="'+(free?"done":stepClub?"on":"done")+'">Krok 1: klub'
+    +(free?" — wolny agent ✓":stepClub?"":" ✓")+"</div>"
+    +'<div class="'+(stepClub?"":"on")+'">Krok 2: zawodnik</div></div>'
+    +'<article class="tcard" style="margin:0"><div class="top">'
+    +'<span class="tavatar" style="background:'+avatarColor(p.name)+'">'+esc(playerInitials(p.name))+"</span>"
+    +'<span class="who"><b>'+esc(p.name)+"</b><span>"+esc(p.pos)+" • "+esc(POSPL[p.pos])
+    +" • "+p.age+" lat • "+p.height+" cm • siła "+shownOvr(p)+"</span>"
+    +"<span style=\"display:block\">klub: "+esc(p.clubName)
+    +(p.clubCity&&p.clubCity!=="—"?" ("+esc(p.clubCity)+")":"")
+    +" • 🎯 "+esc(AMBITIONS[p.ambition])+"</span></span>"
+    +'<span class="pricebox'+(free?" free":"")+'"><b>'+(free?"ZA DARMO":zl(p.price))+"</b>"
+    +"<span>"+(free?"wolny agent":"cena wywoławcza")+"</span></span></div>"
+    +'<div class="tgrid"><div><span>Siła</span><b>'+shownOvr(p)+"</b></div>"
+    +"<div><span>Potencjał</span>"+starsHTML(p.potential)
+    +"<b style=\"display:block;font-size:14px\">"+shownPot(p)+"</b></div>"
+    +"<div><span>Oczekuje pensji</span><b>"+zl(p.wageAsk)+"/tydz.</b></div></div></article>"
+    +'<div class="speech"><b>'+(stepClub?"🏟 Prezes klubu "+esc(p.clubName)+":":"🧑 Zawodnik i agent:")
+    +"</b> "+esc(neg.msg)+"</div>";
+  if(stepClub){
+    var startVal=neg.counterPrice||Math.round(p.price*.8/10)*10;
+    var maxVal=Math.max(p.clauseAsk||0,Math.round(p.price*1.15/10)*10,100);
+    var hint=negHintClub(p,startVal);
+    html+='<label class="f" for="negPriceRange" style="font-size:18px">💰 Ile płacisz klubowi za transfer?</label>'
+      +'<p class="small" style="margin:0">Cena wywoławcza: <b>'+zl(p.price)+"</b>"
+      +(p.clauseAsk?" • klauzula wykupu: <b>"+zl(p.clauseAsk)+"</b> (tyle i klub nie może odmówić)":"")
+      +" • Twoja kasa: <b>"+zl(G.budget)+"</b>"
+      +(neg.clubRounds?" • runda "+(neg.clubRounds+1)+"/3":"")+"</p>"
+      +'<input type="range" id="negPriceRange" min="0" max="'+maxVal+'" step="10" value="'+startVal
+      +'" oninput="syncNegSlider(\'club\')" aria-label="Kwota oferty za transfer">'
+      +'<div class="quickbtns">'
+      +'<button onclick="setNegAmount(\'club\','+Math.round(p.price*.7/10)*10+')">70% ceny<br>'+zl(p.price*.7)+"</button>"
+      +'<button onclick="setNegAmount(\'club\','+Math.round(p.price*.85/10)*10+')">85% ceny<br>'+zl(p.price*.85)+"</button>"
+      +'<button onclick="setNegAmount(\'club\','+p.price+')">Pełna cena<br>'+zl(p.price)+"</button>"
+      +(p.clauseAsk?'<button onclick="setNegAmount(\'club\','+p.clauseAsk+')">Klauzula<br>'+zl(p.clauseAsk)+"</button>":"")
+      +"</div>"
+      +'<label class="f" for="negPrice">Kwota oferty (zł) — możesz też wpisać ręcznie</label>'
+      +'<input type="number" id="negPrice" min="0" step="10" value="'+startVal
+      +'" oninput="syncNegNumber(\'club\')">'
+      +'<p class="offerhint '+hint.cls+'" id="negHint">'+esc(hint.txt)+"</p>"
+      +'<div class="tbtns"><button class="btn y neg" onclick="submitClubOffer()">📨 Złóż ofertę klubowi</button>'
+      +'<button class="btn r" onclick="neg=null;closeOverlay()">← Wróć do rynku</button></div>'
+      +'<p class="small">Za niska oferta obrazi prezesa — po 3 rundach wstaje od stołu i transfer upada.</p>';
   }else{
-    html+='<p class="small">Transfer dogadany za <b>'+(neg.agreedPrice?zl(neg.agreedPrice):"0 zł (wolny agent)")
-      +'</b>. Teraz zawodnik i agent: oczekuje <b>'+zl(p.wageAsk)+"/tydz.</b> i kontraktu na <b>"
-      +p.contractAsk+" lat</b>. 🎯 "+esc(AMBITIONS[p.ambition])+".</p>"
-      +'<label class="f" for="negWage">Pensja tygodniowa (zł)</label>'
-      +'<input type="number" id="negWage" min="5" step="5" value="'
-      +(neg.counterWage||p.wageAsk)+'">'
-      +'<label class="f" for="negYears">Długość kontraktu (lata)</label>'
+    var startWage=neg.counterWage||p.wageAsk;
+    var maxWage=Math.max(Math.round(p.wageAsk*1.6/5)*5,50);
+    var hintW=negHintWage(p,startWage);
+    html+='<p class="small" style="margin:0">✅ Transfer dogadany za <b>'
+      +(neg.agreedPrice?zl(neg.agreedPrice):"0 zł (wolny agent)")
+      +"</b>. Teraz ustal pensję i warunki z zawodnikiem. Oczekuje <b>"+zl(p.wageAsk)
+      +"/tydz.</b> i kontraktu na <b>"+p.contractAsk+" lat</b>."
+      +(neg.playerRounds?" Runda "+(neg.playerRounds+1)+"/3.":"")+"</p>"
+      +'<label class="f" for="negWageRange" style="font-size:18px">💵 Pensja tygodniowa zawodnika</label>'
+      +'<input type="range" id="negWageRange" min="5" max="'+maxWage+'" step="5" value="'+startWage
+      +'" oninput="syncNegSlider(\'wage\')" aria-label="Pensja tygodniowa">'
+      +'<div class="quickbtns">'
+      +'<button onclick="setNegAmount(\'wage\','+Math.max(5,Math.round(p.wageAsk*.85/5)*5)+')">−15%<br>'
+      +zl(p.wageAsk*.85)+"/tydz.</button>"
+      +'<button onclick="setNegAmount(\'wage\','+p.wageAsk+')">Tyle, ile chce<br>'+zl(p.wageAsk)+"/tydz.</button>"
+      +'<button onclick="setNegAmount(\'wage\','+Math.round(p.wageAsk*1.15/5)*5+')">+15%<br>'
+      +zl(p.wageAsk*1.15)+"/tydz.</button></div>"
+      +'<label class="f" for="negWage">Pensja (zł/tydz.) — możesz też wpisać ręcznie</label>'
+      +'<input type="number" id="negWage" min="5" step="5" value="'+startWage
+      +'" oninput="syncNegNumber(\'wage\')">'
+      +'<p class="offerhint '+hintW.cls+'" id="negHint">'+esc(hintW.txt)+"</p>"
+      +'<label class="f" for="negYears">📅 Długość kontraktu</label>'
       +'<select id="negYears">'
       +[1,2,3,4].map(function(y){return '<option value="'+y+'"'
-        +(y===p.contractAsk?" selected":"")+">"+y+(y===1?" rok":" lata")+"</option>"}).join("")
+        +(y===p.contractAsk?" selected":"")+">"+y+(y===1?" rok":" lata")
+        +(y===p.contractAsk?" (tyle oczekuje)":"")+"</option>"}).join("")
       +"</select>"
-      +'<label class="f" for="negRole">Obiecana rola w drużynie</label>'
+      +'<label class="f" for="negRole">🏀 Obiecana rola w drużynie</label>'
       +'<select id="negRole">'
-      +'<option value="sklad">Pierwsza piątka</option>'
-      +'<option value="rotacja" selected>Rotacja, ważne minuty</option>'
-      +'<option value="lawka">Ławka i spokój</option></select>'
-      +'<label class="f" for="negClause">Klauzula odejścia</label>'
+      +'<option value="sklad"'+(p.ambition==="sklad"?" selected":"")+'>Pierwsza piątka (gra od razu)</option>'
+      +'<option value="rotacja"'+(p.ambition!=="sklad"&&p.ambition!=="spokoj"?" selected":"")+'>Rotacja, ważne minuty</option>'
+      +'<option value="lawka"'+(p.ambition==="spokoj"?" selected":"")+'>Ławka i spokój</option></select>'
+      +'<label class="f" for="negClause">📝 Klauzula odejścia</label>'
       +'<select id="negClause">'
-      +'<option value="0">Bez klauzuli</option>'
-      +'<option value="nba">Klauzula NBA / wyższa liga (może odejść za wykupem)</option>'
+      +'<option value="0"'+(p.ambition==="nba"?"":" selected")+'>Bez klauzuli</option>'
+      +'<option value="nba"'+(p.ambition==="nba"?" selected":"")+'>Klauzula NBA / wyższa liga (może odejść za wykupem)</option>'
       +'<option value="wysoka">Wysoka klauzula wykupu dla klubu</option></select>'
-      +'<p class="small">Budżet płacowy po podpisie: '+zl(squadWages())+" + pensja / limit "
-      +zl(wageBudgetLimit())+"/tydz.</p>"
-      +'<div class="rowbtns"><button class="btn y" onclick="submitPlayerOffer()">Złóż ofertę zawodnikowi</button>'
-      +'<button class="btn r" onclick="neg=null;closeOverlay()">Odejdź od stołu</button></div>';
+      +'<div class="tbtns"><button class="btn y neg" onclick="submitPlayerOffer()">✍ Złóż ofertę zawodnikowi</button>'
+      +'<button class="btn r" onclick="neg=null;closeOverlay()">← Wróć do rynku</button></div>'
+      +'<p class="small">Zawodnik ma ambicje: 🎯 '+esc(AMBITIONS[p.ambition])
+      +". Po 3 odrzuconych rundach agent zrywa rozmowy.</p>";
   }
   html+="</section>";
   openOverlay(html);
@@ -5632,11 +6062,13 @@ function submitClubOffer(){
   neg.clubRounds++;
   var threshold=p.price*(.86+p.loyalty/100*.1);
   if(p.clauseAsk&&offer>=p.clauseAsk){
+    recordOffer(p.name,"oferta do klubu "+p.clubName+" (klauzula wykupu)",zl(offer),"przyjęta");
     neg.agreedPrice=offer;neg.stage="player";
     neg.msg="Klauzula wykupu aktywowana! Klub "+p.clubName+" nie może odmówić. Teraz rozmowa z zawodnikiem.";
     sCheer();renderNegotiation();return;
   }
   if(offer>=threshold){
+    recordOffer(p.name,"oferta do klubu "+p.clubName,zl(offer),"przyjęta");
     neg.agreedPrice=offer;neg.stage="player";
     neg.msg="Prezes klubu "+p.clubName+" kiwa głową: „Za "+zl(offer)+" jest wasz. "
       +"Tylko nie każcie mu grać w piątek po weselu”. Teraz zawodnik i agent.";
@@ -5650,10 +6082,12 @@ function submitClubOffer(){
     var counter=Math.max(Math.round(offer*1.1/10)*10,
       Math.round(p.price*(.97-neg.clubRounds*.025)/10)*10);
     neg.counterPrice=counter;
+    recordOffer(p.name,"oferta do klubu "+p.clubName+" — klub chce "+zl(counter),zl(offer),"kontroferta");
     neg.msg="Kontroferta klubu: "+zl(counter)+". „Ani złotówki mniej… no, może trochę mniej”. "
       +"Runda "+neg.clubRounds+"/3.";
   }
   if(neg.clubRounds>=3){
+    recordOffer(p.name,"negocjacje z klubem "+p.clubName,zl(offer),"zerwana");
     addNews("Transfer "+p.name+" upadł",
       "Klub "+p.clubName+" zerwał negocjacje z "+G.club.name+". Prezes mówi o „braku szacunku i pieniędzy”.","TRANSFER");
     neg=null;closeOverlay();renderAll();
@@ -5689,6 +6123,8 @@ function submitPlayerOffer(){
     neg.msg="Agent śmieje się do telefonu: „"+zl(wage)+"/tydz.? Tyle to on wydaje na buty”. "
       +"Oferta odrzucona jako obraźliwa. Zostało rund: "+Math.max(0,3-neg.playerRounds)+".";
   }else if(score>=.97){
+    recordOffer(p.name,"kontrakt "+years+(years===1?" rok":" lata")+", pensja "+zl(wage)+"/tydz.",
+      neg.agreedPrice?zl(neg.agreedPrice):"za darmo","przyjęta");
     completeTransfer(p,wage,years,role,clause);
     return;
   }else{
@@ -5699,9 +6135,11 @@ function submitPlayerOffer(){
       :p.ambition==="dom"&&homeScore<1?"Boi się wyjazdu daleko od domu — pensja musi to wynagrodzić. "
       :p.ambition==="liga"&&G.level<p.fromLevel?"Schodzi ligę niżej, więc chce więcej. "
       :"Agent kręci głową i pisze coś w notesie. ";
+    recordOffer(p.name,"oferta pensji — agent chce "+zl(counter)+"/tydz.",zl(wage)+"/tydz.","kontroferta");
     neg.msg=why+"Kontroferta: "+zl(counter)+"/tydz. Runda "+neg.playerRounds+"/3.";
   }
   if(neg.playerRounds>=3){
+    recordOffer(p.name,"negocjacje kontraktu z agentem",zl(wage)+"/tydz.","zerwana");
     addNews(p.name+" odrzucił ofertę "+G.club.name,
       "Negocjacje zerwane. Agent: „Mój klient zna swoją wartość. Może za rok, jak będziecie bogatsi”.","TRANSFER");
     G.market.list=G.market.list.filter(function(x){return x.id!==p.id});
@@ -5733,7 +6171,7 @@ function completeTransfer(p,wage,years,role,clause){
     +(price?", odstępne "+zl(price)+".":", za darmo jako wolny agent.")
     +" Kibice już wymyślają przyśpiewkę.","TRANSFER");
   sCheer();renderAll();autosaveGame(true);
-  toast(p.name+" podpisany! Pensja "+zl(wage)+"/tydz., kontrakt "+years+" lat.");
+  toast("✅ "+p.name+" podpisany! Pensja "+zl(wage)+"/tydz. Ustaw go w piątce w zakładce Skład.");
 }
 /* ---------- historia, emerytury, starzenie ---------- */
 function historyHTML(){
@@ -5787,7 +6225,7 @@ function farewellChoice(kind){
     if(leg)leg.role="trener młodzieży";
     addNews(f.name+" trenerem młodzieży",
       "Legenda uczy juniorów rzutów i tego, jak nie zgubić butów przed meczem. Szkółka rośnie.","SKAUT");
-    toast(f.name+" prowadzi szkółkę. Nowi juniorzy w zakładce Skład.");
+    toast(f.name+" prowadzi szkółkę. Nowi juniorzy: TRANSFERY ⇄ Skauting.");
   }else{
     G.fans.mood=clamp(G.fans.mood+6,0,100);
     if(leg)leg.role="legenda trybun";
@@ -5830,7 +6268,6 @@ var _renderSkladM=renderSklad;
 renderSklad=function(){
   ensureMarket();
   _renderSkladM();
-  var box=el("tab-sklad");if(box)box.innerHTML+=marketHTML();
 };
 var _renderBiuroM=renderBiuro;
 renderBiuro=function(){
@@ -5844,8 +6281,9 @@ renderBiuro=function(){
     +'<div class="kv"><span>Limit płacowy (sponsor + bilety)</span><b>'+zl(limit)+" / tydz. ("+pct+"%)</b></div>"
     +'<div class="kv"><span>Skaut</span><b>'+esc(SCOUTS[scoutLevel()].name)+"</b></div>"
     +'<div class="kv"><span>Umowy w lidze</span><b>'+esc(CONTRACT_TYPES[G.level])+"</b></div>"
-    +(pct>100?'<p class="warn">⚠ Budżet płacowy przekroczony! Rynek transferowy i kontrakty: zakładka Skład.</p>'
-      :'<p class="small">Rynek transferowy, negocjacje, kontrakty i szkółka: zakładka <b>Skład</b>.</p>')
+    +(pct>100?'<p class="warn">⚠ Budżet płacowy przekroczony! Sprzedaj kogoś w zakładce <b>TRANSFERY ⇄ Sprzedaj</b>.</p>'
+      :'<p class="small">Kupowanie i sprzedaż zawodników: wielki przycisk <b>TRANSFERY ⇄</b> na dole ekranu.</p>')
+    +'<button class="bigbtn transfer-cta" onclick="showTab(\'transfery\')">⇄ Transfery — kup zawodnika</button>'
     +"</section>"
     +historyHTML();
   box.innerHTML+=html;
@@ -5945,7 +6383,7 @@ startNextSeason=function(){
   G.market.demand=null;
   autoFive();
   addNews("Szkółka zgłasza następców",
-    "Nowi juniorzy z podwórka i szkółki czekają w zakładce Skład. "
+    "Nowi juniorzy z podwórka i szkółki czekają w zakładce TRANSFERY ⇄ Skauting. "
     +"Kariera trwa bez limitu sezonów — historia klubu pisze się dalej.","SKAUT");
   autosaveGame(true);renderAll();
 };
@@ -5956,7 +6394,7 @@ createGame=function(coach,club,diff,photo,leagueCode){
   addNews("Skaut na pokładzie: "+SCOUTS[scoutLevel()].name,
     (G.level<=1?"W niskich ligach zawodników przyprowadza wuefista: tanio, losowo, czasem perełka z podwórka. "
       :"Klub ma własnego skauta i dostęp do droższych rynków. ")
-    +"Okienko transferowe, negocjacje i kontrakty znajdziesz w zakładce Skład.","SKAUT");
+    +"Zawodników kupisz w zakładce TRANSFERY ⇄ na dole ekranu: wybierz gracza, dotknij NEGOCJUJ i ustaw kwotę suwakiem.","SKAUT");
   return g;
 };
 var _applyLoadedM=applyLoaded;
