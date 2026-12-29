@@ -22,7 +22,7 @@
 /* JEDYNE źródło numeru wersji gry. Przy nowej wersji zmień tylko tę jedną linię:
    nagłówek, stopki, „Co nowego”, Biuro, ekran O grze i panel Google Play
    zaktualizują się same (statyczne miejsca mają data-app-version). */
-var APP_VERSION="1.4.0";
+var APP_VERSION="1.4.1";
 document.addEventListener("DOMContentLoaded",function(){
   var nodes=document.querySelectorAll("[data-app-version]");
   for(var i=0;i<nodes.length;i++)nodes[i].textContent=APP_VERSION;
@@ -436,21 +436,16 @@ td .crestsvg{margin-right:6px}
 .playlist li{margin:7px 0}
 .playlist b{color:var(--ink)}
 textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.5px;line-height:1.45}
-/* ---------- fan tip jar ---------- */
+/* ---------- fan tip jar (garnuszek kibiców, BLIK) ---------- */
 .garnek{text-align:center;padding:6px 0 2px}
+.bliknum{font-family:"IBM Plex Mono",monospace;font-size:clamp(34px,10vw,52px);font-weight:700;
+  letter-spacing:.06em;color:var(--yellow);background:#000;border:3px solid var(--yellow);
+  border-radius:14px;padding:12px 8px;margin:14px 0 4px;text-align:center;white-space:nowrap}
 .garnek .pot{font-size:74px;line-height:1.15;position:relative;display:inline-block}
 .garnek .coin{position:absolute;top:-46px;font-size:26px;animation:coinfall .9s ease-in forwards;opacity:0}
 @keyframes coinfall{0%{transform:translateY(0) rotate(0deg);opacity:0}18%{opacity:1}
   78%{transform:translateY(52px) rotate(300deg);opacity:1}100%{transform:translateY(60px) rotate(340deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.garnek .coin{animation:none;opacity:0}}
-.packgrid{display:grid;gap:9px;margin-top:10px}
-@media(min-width:560px){.packgrid{grid-template-columns:repeat(3,1fr)}}
-.pack{background:#0b0b26;border:2px solid var(--line);border-radius:12px;padding:12px;text-align:center;color:var(--ink);width:100%}
-.pack .pic{font-size:36px;display:block;line-height:1.2}
-.pack b{font-family:"Barlow Condensed";font-size:20px;text-transform:uppercase;display:block;line-height:1.1}
-.pack span{color:var(--muted);font-size:13.5px;display:block;margin-top:3px}
-.pack .price{color:var(--yellow);font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:16px;margin-top:6px}
-
 /* ---------- nowe funkcje: zadania, derby, konferencje ---------- */
 .newtag{display:inline-block;background:var(--magenta);color:#fff;border-radius:999px;padding:1px 9px;
   font-size:12px;font-weight:800;text-transform:uppercase;vertical-align:2px}
@@ -475,7 +470,9 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
     negocjuj kontrakty i zarządzaj budżetem płacowym. Sezon jak w prawdziwej lidze: jesień–wiosna,
     10 drużyn, 18 kolejek, Puchar Polski osobno. A w niższych ligach? Tam życie pisze własne scenariusze:
     przeciekający dach, burdy na trybunach i karetka pod halą.</p>
-    <p class="creditline">Deweloper i administrator: <b>Kamil Jedliński</b> • wersja <span data-app-version>1.4.0</span> • bez reklam</p>
+    <p class="creditline">Deweloper i administrator: <b>Kamil Jedliński</b> • wersja <span data-app-version>1.4.1</span> • bez reklam</p>
+    <button class="bigbtn green" onclick="openGarnek()">🏺 Garnuszek kibiców</button>
+    <p class="small" style="text-align:center;margin-top:2px">Gra jest darmowa i bez reklam — jeśli chcesz, wrzuć grosz BLIK-iem na telefon. Dobrowolnie, bez przewagi w grze.</p>
   </section>
 
   <div class="hall3d" aria-label="Widok meczu jak z transmisji: tablica wyników, trybuny i parkiet">
@@ -491,7 +488,7 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
 
   <div id="startSaves"></div>
   <section class="card" style="border-color:var(--magenta)">
-    <h2>✨ Co nowego <span class="m">w wersji <span data-app-version>1.4.0</span></span> <span class="newtag">nowość</span></h2>
+    <h2>✨ Co nowego <span class="m">w wersji <span data-app-version>1.4.1</span></span> <span class="newtag">nowość</span></h2>
     <p class="small" style="margin-top:0"><b>Intuicyjne transfery:</b> wielki przycisk TRANSFERY w dolnym menu, zakładki Rynek / Wolni agenci / Skauting / Moje oferty / Sprzedaj, czytelne karty zawodników i negocjacje krok po kroku z suwakami kwoty i pensji. <b>Nowy widok meczu</b> jak z transmisji: tablica wyników z herbami i nazwami klubów,
     trybuny w barwach obu drużyn, transparenty, ławki rezerwowych, kosz z zegarem 24 i zawodnicy do rzutu sędziowskiego.
     Hala rośnie razem z klubem — od sali gimnastycznej z drewnianymi ławkami po wielką arenę z bandami LED, zależnie od ligi
@@ -500,9 +497,9 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
     prawdziwy kalendarz ligi (10 drużyn, 18 kolejek, jesień–wiosna) oraz kariera bez limitu sezonów. A także konferencje prasowe po meczu, rozwój i specjalizacje zawodników,
     kontuzje z rehabilitacją, derby z sąsiadami, zadania prezesa i sponsora za premie, statystyki sezonu
     z MVP i rekordami klubu, ulepszenia hali (trybuny, nagłośnienie, ogrzewanie, ochrona) oraz wydarzenia
-    losowe lat 90.: zepsuty autokar, wesele w remizie i telewizja regionalna. Do tego nowa ikona z burdami na hali.
+    losowe lat 90.: zepsuty autokar, wesele w remizie i telewizja regionalna. Do tego nowa ikona z burdami na hali. <b>Garnuszek kibiców</b> działa teraz prosto przez <b>BLIK na telefon</b> — przycisk 🏺 u góry ekranu i w Biurze.
     Stare zapisy działają bez zmian.</p>
-    <div class="rowbtns"><button class="btn y" onclick="openWhatsNew()">Zobacz wszystkie nowości <span data-app-version>1.4.0</span></button></div>
+    <div class="rowbtns"><button class="btn y" onclick="openWhatsNew()">Zobacz wszystkie nowości <span data-app-version>1.4.1</span></button></div>
   </section>
 
 
@@ -606,18 +603,19 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
 
   <section class="card">
     <h2>O grze <span class="y">i autorze</span></h2>
-    <p class="small" style="margin-top:0"><b>Menadżer Koszykówki: Polska Liga 90</b>, wersja <span data-app-version>1.4.0</span>.<br>
+    <p class="small" style="margin-top:0"><b>Menadżer Koszykówki: Polska Liga 90</b>, wersja <span data-app-version>1.4.1</span>.<br>
     Deweloper i administrator: <b>Kamil Jedliński</b> — autor, wydawca i opiekun gry.
-    Gra jest darmowa i <b>bez reklam</b>; jedyne wsparcie to dobrowolny grosz do garnka kibiców,
-    który trafia do dewelopera i nie daje przewagi w rozgrywce.</p>
+    Gra jest darmowa i <b>bez reklam</b>; jedyne wsparcie to dobrowolny grosz do garnuszka kibiców
+    przez <b>BLIK na telefon: 797 102 379</b> — trafia do dewelopera i nie daje przewagi w rozgrywce.</p>
     <div class="rowbtns">
-      <button class="btn y" onclick="openAbout()">O grze: autor, wersja i prawa</button>
+      <button class="btn y" onclick="openGarnek()">🏺 Garnuszek kibiców</button>
+      <button class="btn" onclick="openAbout()">O grze: autor, wersja i prawa</button>
     </div>
   </section>
 
   <section class="card">
     <h2>Google Play <span class="m">— wydanie aplikacji</span></h2>
-    <p class="small" style="margin-top:0">Wersja <span data-app-version>1.4.0</span> do rozpowszechniania jest przygotowana pod wydanie w Google Play
+    <p class="small" style="margin-top:0">Wersja <span data-app-version>1.4.1</span> do rozpowszechniania jest przygotowana pod wydanie w Google Play
     przez dewelopera i administratora <b>Kamila Jedlińskiego</b>: ikona, grafika sklepowa,
     opis do sklepu z podpisem autora, polityka prywatności i lista kroków publikacji czekają w jednym miejscu.
     Sama publikacja wymaga konta dewelopera Google Play (płatnego) założonego na Kamila Jedlińskiego
@@ -628,7 +626,7 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
     </div>
   </section>
   <footer>© 2026 Kamil Jedliński. Wszelkie prawa zastrzeżone.<br>
-  Deweloper i administrator: Kamil Jedliński • Menadżer Koszykówki: Polska Liga 90, wersja <span data-app-version>1.4.0</span><br>
+  Deweloper i administrator: Kamil Jedliński • Menadżer Koszykówki: Polska Liga 90, wersja <span data-app-version>1.4.1</span><br>
   Wszystkie kluby, zawodnicy i sponsorzy są wymyśleni. Miejscowości prawdziwe, burdy — niestety też.</footer>
 </main>
 
@@ -1447,7 +1445,9 @@ function renderBiuro(){
   }
   html+='<button class="bigbtn transfer-cta" onclick="showTab(\'transfery\')">⇄ Transfery — kup zawodnika'+
     (G.market&&G.market.list?' ('+G.market.list.length+' ofert)':"")+'</button>'+
-    '<p class="small" style="text-align:center;margin-top:2px">Rynek, wolni agenci za darmo, skauting i sprzedaż zawodników — wszystko w jednym miejscu.</p>';
+    '<p class="small" style="text-align:center;margin-top:2px">Rynek, wolni agenci za darmo, skauting i sprzedaż zawodników — wszystko w jednym miejscu.</p>'+
+    '<button class="bigbtn green" onclick="openGarnek()">🏺 Garnuszek kibiców</button>'+
+    '<p class="small" style="text-align:center;margin-top:2px">Gra darmowa i bez reklam — dobrowolny grosz BLIK-iem na telefon, bez przewagi w grze.</p>';
   html+=leagueFormatHTML();
   if(G.multi&&G.multi.humans.length){
     var waiting=G.multi.humans.filter(function(h){return !h.decided});
@@ -2943,17 +2943,44 @@ document.addEventListener("visibilitychange",function(){
 });
 window.addEventListener("beforeunload",function(){autosaveGame(true)});
 
-/* ================= fan tip jar (garnek kibiców) + voluntary support =================
-   No ads, ever. In-game: fans throw coins into a pot once a week after a
-   match — a small, mood-based budget bonus, not pay-to-win. Real money:
-   optional voluntary support packs for the Google Play version (Play
-   Billing product ids below); they give no gameplay advantage and are
-   placeholders here — nothing is charged in the browser version. */
-var SUPPORT_PACKS=[
- {id:"support_grosz",icon:"🪙",name:"Grosz do garnka",price:"4,99 zł",desc:"Symboliczne wsparcie dla trenera i hali."},
- {id:"support_szalik",icon:"🧣",name:"Szalik kibica",price:"9,99 zł",desc:"Jak prawdziwy szalik z sektora ultrasów."},
- {id:"support_karnet",icon:"🎟️",name:"Karnet na halę",price:"19,99 zł",desc:"Miejsce przy parkiecie na cały sezon."}
-];
+/* ================= garnuszek kibiców (BLIK) + garnek w grze =================
+   Bez reklam, na zawsze. W grze: kibice wrzucają grosze do garnka raz
+   w tygodniu po meczu — mały bonus do budżetu klubu, nie pay-to-win.
+   Prawdziwe wsparcie: dobrowolny przelew BLIK na telefon dewelopera
+   (Kamil Jedliński), poza grą i poza Google Play — bez przewagi w grze. */
+var BLIK_NUMBER="797102379";
+var BLIK_NUMBER_SPACED="797 102 379";
+function openGarnek(){
+  sClick();
+  openOverlay('<section class="card" style="margin-top:16px;text-align:center">'+
+    '<div style="font-size:64px;line-height:1.15" aria-hidden="true">🏺</div>'+
+    '<h2>Garnuszek <span class="y">kibiców</span></h2>'+
+    '<p style="margin-top:0">Gra jest darmowa i bez reklam. Jeśli chcesz, wrzuć grosz do garnka kibiców — '+
+    'dobrowolne wsparcie dla dewelopera, bez przewagi w grze. BLIK na telefon: <b>'+BLIK_NUMBER_SPACED+'</b></p>'+
+    '<div class="bliknum" aria-label="Numer telefonu do przelewu BLIK: '+BLIK_NUMBER_SPACED+'">'+BLIK_NUMBER_SPACED+'</div>'+
+    '<button class="bigbtn green" id="blikCopyBtn" onclick="copyBlikNumber(this)">Kopiuj numer</button>'+
+    '<p class="small">W aplikacji swojego banku wybierz <b>Przelew na telefon BLIK</b> i wpisz ten numer. '+
+    'Tytuł np. <b>Garnuszek Polska Liga 90</b>.</p>'+
+    '<p class="creditline">Deweloper i administrator: <b>Kamil Jedliński</b></p>'+
+    '<button class="bigbtn" onclick="closeOverlay()">Zamknij ▸</button></section>');
+}
+function copyBlikNumber(btn){
+  function done(){
+    if(btn){btn.textContent="Skopiowano!";setTimeout(function(){btn.textContent="Kopiuj numer"},2600)}
+    toast("Skopiowano! Numer BLIK: "+BLIK_NUMBER_SPACED);
+  }
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=BLIK_NUMBER;ta.setAttribute("readonly","");
+    ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,ta.value.length);
+    try{document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);done();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(BLIK_NUMBER).then(done,fallback);
+  else fallback();
+}
 function garnekAmount(){
   var base=[35,70,140,280,550][G.level]||70;
   var moodFactor=.4+G.fans.mood/100;
@@ -2988,11 +3015,7 @@ function collectGarnek(){
   [880,1174,1568].forEach(function(f,i){beep(f,.14,"triangle",.07,i*.13)});
 }
 function monetisationHTML(){
-  var packs=SUPPORT_PACKS.map(function(p){
-    return '<button class="pack" onclick="supportPack(\''+p.id+'\')"><span class="pic" aria-hidden="true">'+p.icon+
-      "</span><b>"+esc(p.name)+"</b><span>"+esc(p.desc)+'</span><span class="price">'+esc(p.price)+"</span></button>";
-  }).join("");
-  return '<section class="card"><h2>Garnek <span class="y">kibiców</span></h2>'+
+  return '<section class="card"><h2>Garnek <span class="y">kibiców (w grze)</span></h2>'+
     '<p class="small" style="margin-top:0">Po meczu kibice przechodzą z garnkiem po trybunach i wrzucają grosze '+
     "na klub. Mały zastrzyk do budżetu raz w tygodniu — im lepszy nastrój hali, tym pełniejszy garnek.</p>"+
     '<div class="kv"><span>Zebrano łącznie w karierze</span><b>'+zl(G.garnek.total)+
@@ -3001,27 +3024,14 @@ function monetisationHTML(){
       ?'<div class="rowbtns"><button class="btn" disabled>🪙 Garnek zebrany — wróć po następnym meczu</button></div>'
       :'<button class="bigbtn green" onclick="collectGarnek()">🪙 Kibice wrzucają grosze do garnka</button>')+
     "</section>"+
-    '<section class="card"><h2>Wesprzyj grę <span class="m">dobrowolnie</span></h2>'+
+    '<section class="card"><h2>🏺 Garnuszek <span class="m">kibiców</span></h2>'+
     '<p class="small" style="margin-top:0"><b>Bez reklam — i tak zostanie.</b> Gra jest darmowa i kompletna. '+
-    "Jeśli chcesz, w wersji z Google Play będziesz mógł dorzucić parę groszy do garnka dewelopera — "+
-    "wsparcie trafia do <b>Kamila Jedlińskiego</b>, dewelopera i administratora gry. "+
-    "Wsparcie jest w pełni dobrowolne i <b>nie daje żadnej przewagi w grze</b>.</p>"+
-    '<div class="packgrid">'+packs+"</div>"+
-    '<p class="small">Płatności będą działać tylko w aplikacji z Google Play (Google Play Billing). '+
-    "Tutaj w przeglądarce nic nie płacisz i nic się nie kupuje.</p></section>";
-}
-function supportPack(id){
-  var p=SUPPORT_PACKS.find(function(x){return x.id===id})||SUPPORT_PACKS[0];
-  sClick();
-  openOverlay('<section class="card" style="margin-top:16px;text-align:center">'+
-    '<div style="font-size:64px;line-height:1.15" aria-hidden="true">'+p.icon+"</div>"+
-    "<h2>"+esc(p.name)+' <span class="y">'+esc(p.price)+"</span></h2>"+
-    "<p>"+esc(p.desc)+"</p>"+
-    "<p>Dziękujemy za chęć wsparcia! Wsparcie trafia do dewelopera i administratora gry, "+
-    "<b>Kamila Jedlińskiego</b> (przez Google Play). Ten zakup będzie dostępny <b>w wersji aplikacji z Google Play</b> "+
-    "i będzie w pełni dobrowolny — bez reklam i bez przewagi w grze. Tutaj, w przeglądarce, nic nie płacisz.</p>"+
-    '<p class="small">Identyfikator produktu (Google Play Billing): <span class="mono">'+esc(p.id)+"</span></p>"+
-    '<button class="bigbtn" onclick="closeOverlay()">Rozumiem ▸</button></section>');
+    "Jeśli chcesz, wrzuć grosz do garnka kibiców — dobrowolne wsparcie dla dewelopera, "+
+    "<b>Kamila Jedlińskiego</b>, bez przewagi w grze. BLIK na telefon: <b>"+BLIK_NUMBER_SPACED+"</b>.</p>"+
+    '<button class="bigbtn green" onclick="openGarnek()">🏺 Garnuszek kibiców</button>'+
+    '<div class="rowbtns"><button class="btn y" onclick="copyBlikNumber(this)">Kopiuj numer</button></div>'+
+    '<p class="small">W aplikacji swojego banku wybierz <b>Przelew na telefon BLIK</b> i wpisz ten numer. '+
+    "Tytuł np. <b>Garnuszek Polska Liga 90</b>.</p></section>";
 }
 function toggleFullscreen(){
   sClick();
@@ -3054,11 +3064,12 @@ function openAbout(){
    '<div class="kv"><span>Deweloper i administrator</span><b>'+esc(DEVELOPER_NAME)+'</b></div>'+
    '<div class="kv"><span>Wydawca</span><b>'+esc(DEVELOPER_NAME)+'</b></div>'+
    '<div class="kv"><span>Reklamy</span><b>brak — i tak zostanie</b></div>'+
-   '<div class="kv"><span>Wsparcie</span><b>dobrowolny grosz do garnka</b></div>'+
+   '<div class="kv"><span>Wsparcie</span><b>BLIK na telefon '+BLIK_NUMBER_SPACED+'</b></div>'+
    '<p class="small">Grę stworzył i administruje nią <b>'+esc(DEVELOPER_NAME)+'</b>. '+
-   "Jest darmowa i kompletna, bez reklam i bez płacenia za wygraną. Jeśli chcesz, w wersji z Google Play "+
-   "możesz dobrowolnie dorzucić parę groszy do garnka — wsparcie trafia do dewelopera przez Google Play "+
-   "i nie daje żadnej przewagi w rozgrywce.</p>"+
+   "Jest darmowa i kompletna, bez reklam i bez płacenia za wygraną. Jeśli chcesz, wrzuć grosz do garnka kibiców — "+
+   "dobrowolne wsparcie dla dewelopera przez BLIK na telefon: <b>"+BLIK_NUMBER_SPACED+"</b>. "+
+   "Nie daje żadnej przewagi w rozgrywce.</p>"+
+   '<button class="bigbtn green" onclick="openGarnek()">🏺 Garnuszek kibiców</button>'+
    '<p class="small"><b>Prywatność:</b> gra nie zbiera danych osobowych, nie ma kont, analityki ani śledzenia. '+
    "Zapis gry i opcjonalne zdjęcie trenera zostają wyłącznie na Twoim urządzeniu.</p>"+
    '<p class="small"><b>Kontakt wsparcia:</b> '+esc(SUPPORT_CONTACT_PLACEHOLDER)+". "+
@@ -3096,7 +3107,7 @@ var PLAY_FULL=
 "• Multiplayer: kilku trenerów na jednym telefonie (hot-seat) i liga ze znajomymi na kodach\n"+
 "• Zdjęcie trenera z telefonu i zapis gry, który robi się sam — bez kont i bez kodów\n\n"+
 "Gra jest darmowa, działa offline i nie ma reklam. Jeśli chcesz, możesz dobrowolnie wesprzeć twórcę "+
-"małym zakupem w aplikacji — bez wpływu na rozgrywkę.\n\n"+
+"przelewem BLIK na telefon (garnuszek kibiców w grze) — bez wpływu na rozgrywkę.\n\n"+
 "Wszystkie kluby, zawodnicy i sponsorzy są wymyśleni. Miejscowości prawdziwe, burdy — niestety też.\n\n"+
 "Deweloper i administrator: Kamil Jedliński.\n"+
 "© 2026 Kamil Jedliński. Wszelkie prawa zastrzeżone.";
@@ -3114,10 +3125,11 @@ var PLAY_PRIVACY=
 "Zapis gry (postęp, skład, budżet, ustawienia) oraz opcjonalne zdjęcie trenera są przechowywane "+
 "wyłącznie lokalnie na Twoim urządzeniu. Zdjęcie trenera nigdy nie opuszcza urządzenia. "+
 "Usunięcie aplikacji usuwa te dane.\n\n"+
-"3. Zakupy w aplikacji\n"+
-"Gra oferuje dobrowolne zakupy wspierające dewelopera, Kamila Jedlińskiego. Płatności obsługuje Google Play — deweloper "+
-"nie otrzymuje danych Twojej karty ani danych płatniczych, a jedynie informację o dokonanym zakupie "+
-"z systemu Google Play. Zakupy nie są wymagane do gry i nie dają przewagi w rozgrywce.\n\n"+
+"3. Dobrowolne wsparcie (BLIK)\n"+
+"Gra nie oferuje zakupów w aplikacji. Dobrowolne wsparcie dewelopera, Kamila Jedlińskiego, odbywa się poza grą — "+
+"przelewem BLIK na numer telefonu podany w garnuszku kibiców, wykonywanym w aplikacji banku wspierającego. "+
+"Deweloper nie otrzymuje danych Twojej karty ani danych logowania do banku. "+
+"Wsparcie nie jest wymagane do gry i nie daje przewagi w rozgrywce.\n\n"+
 "4. Dzieci\n"+
 "Gra nie jest kierowana do dzieci i nie zbiera danych dzieci.\n\n"+
 "5. Zmiany polityki\n"+
@@ -3155,19 +3167,19 @@ function openPlayPanel(){
    "<b>łagodna przemoc</b> (burdy kibiców, interwencje służb), <b>temat przekupstwa</b> w formie satyry. "+
    "Brak hazardu, brak treści seksualnych, brak wulgaryzmów, brak czatu z obcymi. "+
    "Spodziewana klasyfikacja: <b>PEGI 12</b> (ostateczną nadaje IARC). Grupa docelowa: dorośli i młodzież, nie dzieci.</p>"+
-   "<h3 style=\"font-size:22px;text-transform:uppercase;margin:18px 0 0\">Monetyzacja: bez reklam</h3>"+
-   '<p class="small">W Play Console zadeklaruj: <b>aplikacja nie zawiera reklam</b>. Jedyne zakupy w aplikacji to '+
-   "dobrowolne wsparcie twórcy (produkty: <span class=\"mono\">support_grosz</span> 4,99 zł, "+
-   "<span class=\"mono\">support_szalik</span> 9,99 zł, <span class=\"mono\">support_karnet</span> 19,99 zł) "+
-   "przez Google Play Billing — bez przewagi w grze. W kodzie gry przyciski wsparcia są już podpięte pod te identyfikatory; "+
-   "w wersji sklepowej trzeba je połączyć z wtyczką Billing (np. Capacitor + plugin zakupów).</p>"+
+   "<h3 style=\"font-size:22px;text-transform:uppercase;margin:18px 0 0\">Monetyzacja: bez reklam, garnuszek BLIK</h3>"+
+   '<p class="small">W Play Console zadeklaruj: <b>aplikacja nie zawiera reklam</b> i <b>nie zawiera zakupów w aplikacji</b>. '+
+   "Dobrowolne wsparcie twórcy działa poza Google Play: <b>garnuszek kibiców</b> w grze pokazuje numer telefonu "+
+   "<b>797 102 379</b> do przelewu <b>BLIK na telefon</b> (przycisk 🏺 Garnuszek kibiców na ekranie startowym i w Biurze, "+
+   "z kopiowaniem numeru). Wsparcie jest dobrowolne i bez przewagi w grze; Google nie pobiera z niego prowizji. "+
+   "Przed publikacją w sklepie sprawdź aktualne zasady Google Play dotyczące zewnętrznych płatności i darowizn.</p>"+
    "<h3 style=\"font-size:22px;text-transform:uppercase;margin:18px 0 0\">Deweloper i kontakt wsparcia</h3>"+
    '<p class="small">Nazwa dewelopera do wyświetlenia w sklepie: <b>Kamil Jedliński</b> '+
    "(deweloper, administrator i wydawca gry). W Play Console uzupełnij sam, swoimi danymi: "+
    "<b>adres e-mail wsparcia</b> "+esc(SUPPORT_CONTACT_PLACEHOLDER)+", opcjonalnie <b>stronę internetową</b> "+
-   "[adres strony — jeśli masz] oraz dane profilu płatności z <b>Twoim numerem konta bankowego</b> — "+
-   "na nie Google będzie wypłacał środki z dobrowolnego wsparcia (garnka), po potrąceniu prowizji sklepu. "+
-   "Tych danych nie wpisuj do gry ani nie wysyłaj nikomu — podajesz je tylko w Google Play Console.</p>"+
+   "[adres strony — jeśli masz]. Garnuszek kibiców działa poza Google Play (BLIK na telefon 797 102 379), "+
+   "więc Google nie wypłaca z niego środków ani nie pobiera prowizji — przelewy trafiają prosto na konto powiązane z Twoim numerem. "+
+   "Danych konta bankowego nie wpisuj do gry ani nie wysyłaj nikomu.</p>"+
    playTextBlock("Nazwa dewelopera (do Play Console)","playDev","Kamil Jedliński",1)+
    playTextBlock("Nota copyright","playCopyright",COPYRIGHT_NOTICE+" Deweloper i administrator: Kamil Jedliński.",2)+
    "<h3 style=\"font-size:22px;text-transform:uppercase;margin:18px 0 0\">Polityka prywatności</h3>"+
@@ -3176,19 +3188,19 @@ function openPlayPanel(){
    playTextBlock("Polityka prywatności","playPrivacy",PLAY_PRIVACY,10)+
    "<h3 style=\"font-size:22px;text-transform:uppercase;margin:18px 0 0\">Checklista publikacji (Kamil Jedliński, deweloper i administrator)</h3>"+
    '<ol class="playlist">'+
-   "<li><b>Konto dewelopera:</b> Kamil Jedliński zakłada konto w Google Play Console (play.google.com/console) na siebie, opłata jednorazowa <b>25 USD</b>, weryfikacja tożsamości. Nazwa dewelopera do wyświetlenia: <b>Kamil Jedliński</b> — to Ty jesteś administratorem, wydawcą i odbiorcą wypłat.</li>"+
-   "<li><b>Profil płatności:</b> w Play Console utwórz profil płatności na Kamila Jedlińskiego z <b>Twoim kontem bankowym</b> do wypłat. Środki z dobrowolnego wsparcia graczy Google wypłaca raz w miesiącu na to konto, po potrąceniu prowizji sklepu. Numeru konta nie podawaj nikomu poza Play Console.</li>"+
+   "<li><b>Konto dewelopera:</b> Kamil Jedliński zakłada konto w Google Play Console (play.google.com/console) na siebie, opłata jednorazowa <b>25 USD</b>, weryfikacja tożsamości. Nazwa dewelopera do wyświetlenia: <b>Kamil Jedliński</b> — to Ty jesteś administratorem i wydawcą gry.</li>"+
+   "<li><b>Profil płatności:</b> garnuszek kibiców działa przez BLIK na telefon (797 102 379), poza Google Play — Google niczego z niego nie wypłaca i nie pobiera prowizji. Profil płatności w Play Console uzupełnij tylko, jeśli konsola tego wymaga; numeru konta nie podawaj nikomu poza Play Console.</li>"+
    "<li><b>Utwórz aplikację:</b> nazwa z tytułu powyżej, język polski, gra, bezpłatna. Nazwa pakietu np. <span class=\"mono\">pl.kamiljedlinski.menadzerkoszykowki90</span> (nie da się jej później zmienić).</li>"+
    "<li><b>Zbuduj paczkę AAB:</b> zalecany Capacitor — ten plik gry trafia do projektu jako strona aplikacji, działa offline i na pełnym ekranie bez paska przeglądarki. Alternatywa: TWA (Bubblewrap/PWABuilder) przy własnej domenie z HTTPS. Wynik: plik <b>.aab</b> zbudowany w Android Studio.</li>"+
    "<li><b>Podpisywanie:</b> utwórz klucz podpisywania (keystore), włącz Play App Signing i <b>zrób kopię zapasową klucza</b> — bez niego nie wydasz aktualizacji.</li>"+
-   "<li><b>Zakupy wspierające:</b> w Play Console utwórz 3 produkty o identyfikatorach powyżej, ustaw ceny w PLN, dodaj konto testowe licencji i przetestuj zakup testowy.</li>"+
+   "<li><b>Garnuszek BLIK:</b> nie tworzysz żadnych produktów zakupowych w Play Console. Sprawdź, czy numer 797 102 379 jest zarejestrowany do przelewów BLIK na telefon (Revolut), i przetestuj mały przelew od znajomego. Przed publikacją w sklepie sprawdź też aktualne zasady Google Play dotyczące zewnętrznych płatności i darowizn.</li>"+
    "<li><b>Testy:</b> wgraj AAB najpierw na ścieżkę testów wewnętrznych, potem zamkniętych. Nowe konta osobiste muszą zwykle przejść testy zamknięte z co najmniej <b>12 testerami przez 14 dni</b>, zanim Google odblokuje publikację produkcyjną — zaplanuj to z wyprzedzeniem.</li>"+
-   "<li><b>Deklaracje:</b> bezpieczeństwo danych (brak zbierania danych; zakupy obsługuje Google), brak reklam, zakupy w aplikacji: tak, klasyfikacja treści IARC, grupa docelowa (nie dzieci), adres URL polityki prywatności.</li>"+
+   "<li><b>Deklaracje:</b> bezpieczeństwo danych (brak zbierania danych), brak reklam, zakupy w aplikacji: nie (dobrowolny garnuszek BLIK działa poza grą), klasyfikacja treści IARC, grupa docelowa (nie dzieci), adres URL polityki prywatności.</li>"+
    "<li><b>Karta sklepu:</b> ikona 512×512 i grafika 1024×500 (do pobrania powyżej), co najmniej 2 zrzuty ekranu z telefonu (zrób je z gry: widok meczu, hala, tabela, garnek kibiców), tytuł i opisy z pól powyżej.</li>"+
    "<li><b>Publikacja:</b> wyślij wydanie produkcyjne do recenzji Google (zwykle od kilku godzin do kilku dni). Po akceptacji gra pojawi się w sklepie — dopiero wtedy można mówić, że jest opublikowana.</li>"+
-   "<li><b>Po publikacji:</b> odpowiadaj na recenzje, pilnuj aktualizacji wymogów Androida (target API) i nie zmieniaj identyfikatorów produktów zakupowych.</li>"+
+   "<li><b>Po publikacji:</b> odpowiadaj na recenzje i pilnuj aktualizacji wymogów Androida (target API).</li>"+
    "</ol>"+
-   '<p class="small">Uwaga: zarobek nie jest gwarantowany — przy dobrowolnym wsparciu bez reklam przychód zależy od liczby graczy i ich dobrej woli. '+
+   '<p class="small">Uwaga: zarobek nie jest gwarantowany — przy dobrowolnym garnuszku BLIK bez reklam przychód zależy od liczby graczy i ich dobrej woli, za to bez prowizji sklepu. '+
    "Koszt startu to głównie konto dewelopera (25 USD); sama gra działa offline i nie wymaga serwera.</p>"+
    '<button class="bigbtn" onclick="closeOverlay()">Zamknij ▸</button></section>');
 }
@@ -5219,8 +5231,9 @@ summaryText=function(){
 function openWhatsNew(){
   sClick();
   openOverlay('<section class="card" style="margin-top:16px"><h2>✨ Co nowego <span class="y">w wersji '+esc(APP_VERSION)+'</span></h2>'
-   +'<p class="small" style="margin-top:0">Deweloper i administrator: <b>Kamil Jedliński</b>. Bez reklam, jak zawsze — tylko dobrowolny grosz do garnka kibiców.</p>'
+   +'<p class="small" style="margin-top:0">Deweloper i administrator: <b>Kamil Jedliński</b>. Bez reklam, jak zawsze — tylko dobrowolny grosz do garnuszka kibiców przez BLIK.</p>'
    +'<div class="how">'
+   +'<div><b>🏺 Garnuszek kibiców przez BLIK</b><p>Wsparcie gry działa teraz prosto: przycisk <b>🏺 Garnuszek kibiców</b> na ekranie startowym i w Biurze pokazuje numer <b>797 102 379</b> do przelewu BLIK na telefon, z wielkim przyciskiem kopiowania numeru. Gra zostaje darmowa i bez reklam, a wsparcie jest dobrowolne i bez przewagi w grze.</p></div>'
    +'<div><b>⇄ Intuicyjne transfery</b><p>Wielki przycisk <b>TRANSFERY ⇄</b> w dolnym menu (z licznikiem ofert na Twoją kieszeń) otwiera wszystko jednym dotknięciem: zakładki Rynek / Wolni agenci / Skauting / Moje oferty / Sprzedaj, budżet transferowy i płacowy u góry, filtry i sortowanie od najtańszych, karty zawodników z przyciskami Zobacz i NEGOCJUJ. Negocjacje krok po kroku — najpierw klub, potem zawodnik — z suwakami kwoty i pensji oraz szybkimi ofertami 70/85/100% ceny. W niższych ligach zawodników przyprowadza wuefista, bogatsze kluby mają własnych skautów.</p></div>'
    +'<div><b>📅 Prawdziwy kalendarz ligi</b><p>Sezon jesień–wiosna (1996/97, 1997/98…), 10 drużyn i 18 kolejek ligowych, Puchar Polski i Europa między kolejkami. Kariera bez limitu sezonów: zawodnicy starzeją się, kończą kariery (niektórzy trzymają formę do czterdziestki), a młodzi przychodzą ze szkółki i podwórka.</p></div>'
    +'<div><b>📺 Nowy widok meczu</b><p>Grafika jak z transmisji i gry menadżerskiej: tablica wyników z herbami i nazwami klubów, wynik i kwarta, trybuny w barwach obu drużyn, transparenty klubowe, ławki rezerwowych, kosz z zegarem 24, parkiet z połyskiem i niebieskimi strefami, zawodnicy w strojach z numerami ustawieni do rzutu sędziowskiego, a na dole hasło kibiców gospodarzy.</p></div>'
@@ -6416,34 +6429,6 @@ applyLoaded=function(obj){
   ensureMarket();
   renderAll();
 };
-</script>
-<!-- Garnuszek wsparcia - dodany do wersji Android -->
-<style>
-#garnuszekBtn{position:fixed;right:14px;bottom:86px;z-index:9998;width:58px;height:58px;border-radius:50%;border:3px solid #7a4a12;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2b234 55%,#c77f16);font-size:30px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer}
-#garnuszekBtn:active{transform:scale(.94)}
-#garnuszekModal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:18px}
-#garnuszekBox{background:#fff8e7;color:#2b1d08;border:3px solid #7a4a12;border-radius:18px;max-width:420px;width:100%;padding:22px;text-align:center;font-family:system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-#garnuszekBox .pot{font-size:64px}
-#garnuszekBox h2{margin:6px 0 10px;font-size:21px}
-#garnuszekBox p{margin:8px 0;line-height:1.45;font-size:15px}
-#garnuszekBox button{margin-top:14px;background:#1e6b3a;color:#fff;border:0;border-radius:12px;padding:13px 26px;font-size:16px;font-weight:700;cursor:pointer}
-</style>
-<button id="garnuszekBtn" title="Wrzuć parę złotych do garnuszka, jeśli gra się podoba" aria-label="Wrzuć parę złotych do garnuszka, jeśli gra się podoba">🫕</button>
-<div id="garnuszekModal"><div id="garnuszekBox">
-<div class="pot">🫕</div>
-<h2>Wrzuć parę złotych do garnuszka, jeśli gra się podoba</h2>
-<p>Gra jest darmowa i bez reklam. Jeśli dobrze się bawisz, możesz dobrowolnie wesprzeć twórcę — jak kibice wrzucający grosze do garnka klubu.</p>
-<p><b>W tej wersji wsparcie pieniężne nie jest jeszcze włączone.</b> Będzie działać w wersji z Google Play, przez bezpieczne płatności Google Play na konto dewelopera.</p>
-<p>Deweloper i administrator: <b>Kamil Jedliński</b></p>
-<button onclick="document.getElementById('garnuszekModal').style.display='none'">Zamknij</button>
-</div></div>
-<script>
-document.getElementById('garnuszekBtn').addEventListener('click',function(){
-  document.getElementById('garnuszekModal').style.display='flex';
-});
-document.getElementById('garnuszekModal').addEventListener('click',function(e){
-  if(e.target===this)this.style.display='none';
-});
 </script>
 </body>
 </html>
