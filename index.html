@@ -22,7 +22,7 @@
 /* JEDYNE źródło numeru wersji gry. Przy nowej wersji zmień tylko tę jedną linię:
    nagłówek, stopki, „Co nowego”, Biuro, ekran O grze i panel Google Play
    zaktualizują się same (statyczne miejsca mają data-app-version). */
-var APP_VERSION="1.4.1";
+var APP_VERSION="1.4.2";
 document.addEventListener("DOMContentLoaded",function(){
   var nodes=document.querySelectorAll("[data-app-version]");
   for(var i=0;i<nodes.length;i++)nodes[i].textContent=APP_VERSION;
@@ -470,7 +470,7 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
     negocjuj kontrakty i zarządzaj budżetem płacowym. Sezon jak w prawdziwej lidze: jesień–wiosna,
     10 drużyn, 18 kolejek, Puchar Polski osobno. A w niższych ligach? Tam życie pisze własne scenariusze:
     przeciekający dach, burdy na trybunach i karetka pod halą.</p>
-    <p class="creditline">Deweloper i administrator: <b>Kamil Jedliński</b> • wersja <span data-app-version>1.4.1</span> • bez reklam</p>
+    <p class="creditline">Deweloper i administrator: <b>Kamil Jedliński</b> • wersja <span data-app-version>1.4.2</span> • bez reklam</p>
     <button class="bigbtn green" onclick="openGarnek()">🏺 Garnuszek kibiców</button>
     <p class="small" style="text-align:center;margin-top:2px">Gra jest darmowa i bez reklam — jeśli chcesz, wrzuć grosz BLIK-iem na telefon. Dobrowolnie, bez przewagi w grze.</p>
   </section>
@@ -488,7 +488,7 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
 
   <div id="startSaves"></div>
   <section class="card" style="border-color:var(--magenta)">
-    <h2>✨ Co nowego <span class="m">w wersji <span data-app-version>1.4.1</span></span> <span class="newtag">nowość</span></h2>
+    <h2>✨ Co nowego <span class="m">w wersji <span data-app-version>1.4.2</span></span> <span class="newtag">nowość</span></h2>
     <p class="small" style="margin-top:0"><b>Intuicyjne transfery:</b> wielki przycisk TRANSFERY w dolnym menu, zakładki Rynek / Wolni agenci / Skauting / Moje oferty / Sprzedaj, czytelne karty zawodników i negocjacje krok po kroku z suwakami kwoty i pensji. <b>Nowy widok meczu</b> jak z transmisji: tablica wyników z herbami i nazwami klubów,
     trybuny w barwach obu drużyn, transparenty, ławki rezerwowych, kosz z zegarem 24 i zawodnicy do rzutu sędziowskiego.
     Hala rośnie razem z klubem — od sali gimnastycznej z drewnianymi ławkami po wielką arenę z bandami LED, zależnie od ligi
@@ -499,7 +499,7 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
     z MVP i rekordami klubu, ulepszenia hali (trybuny, nagłośnienie, ogrzewanie, ochrona) oraz wydarzenia
     losowe lat 90.: zepsuty autokar, wesele w remizie i telewizja regionalna. Do tego nowa ikona z burdami na hali. <b>Garnuszek kibiców</b> działa teraz prosto przez <b>BLIK na telefon</b> — przycisk 🏺 u góry ekranu i w Biurze.
     Stare zapisy działają bez zmian.</p>
-    <div class="rowbtns"><button class="btn y" onclick="openWhatsNew()">Zobacz wszystkie nowości <span data-app-version>1.4.1</span></button></div>
+    <div class="rowbtns"><button class="btn y" onclick="openWhatsNew()">Zobacz wszystkie nowości <span data-app-version>1.4.2</span></button></div>
   </section>
 
 
@@ -603,7 +603,7 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
 
   <section class="card">
     <h2>O grze <span class="y">i autorze</span></h2>
-    <p class="small" style="margin-top:0"><b>Menadżer Koszykówki: Polska Liga 90</b>, wersja <span data-app-version>1.4.1</span>.<br>
+    <p class="small" style="margin-top:0"><b>Menadżer Koszykówki: Polska Liga 90</b>, wersja <span data-app-version>1.4.2</span>.<br>
     Deweloper i administrator: <b>Kamil Jedliński</b> — autor, wydawca i opiekun gry.
     Gra jest darmowa i <b>bez reklam</b>; jedyne wsparcie to dobrowolny grosz do garnuszka kibiców
     przez <b>BLIK na telefon: 797 102 379</b> — trafia do dewelopera i nie daje przewagi w rozgrywce.</p>
@@ -615,7 +615,7 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
 
   <section class="card">
     <h2>Google Play <span class="m">— wydanie aplikacji</span></h2>
-    <p class="small" style="margin-top:0">Wersja <span data-app-version>1.4.1</span> do rozpowszechniania jest przygotowana pod wydanie w Google Play
+    <p class="small" style="margin-top:0">Wersja <span data-app-version>1.4.2</span> do rozpowszechniania jest przygotowana pod wydanie w Google Play
     przez dewelopera i administratora <b>Kamila Jedlińskiego</b>: ikona, grafika sklepowa,
     opis do sklepu z podpisem autora, polityka prywatności i lista kroków publikacji czekają w jednym miejscu.
     Sama publikacja wymaga konta dewelopera Google Play (płatnego) założonego na Kamila Jedlińskiego
@@ -626,8 +626,10 @@ textarea.playtext{min-height:110px;font-family:"Barlow",sans-serif;font-size:14.
     </div>
   </section>
   <footer>© 2026 Kamil Jedliński. Wszelkie prawa zastrzeżone.<br>
-  Deweloper i administrator: Kamil Jedliński • Menadżer Koszykówki: Polska Liga 90, wersja <span data-app-version>1.4.1</span><br>
-  Wszystkie kluby, zawodnicy i sponsorzy są wymyśleni. Miejscowości prawdziwe, burdy — niestety też.</footer>
+  Deweloper i administrator: Kamil Jedliński • Menadżer Koszykówki: Polska Liga 90, wersja <span data-app-version>1.4.2</span><br>
+  Wszystkie kluby, zawodnicy i sponsorzy są wymyśleni. Miejscowości prawdziwe, burdy — niestety też.<br>
+  <span style="display:inline-flex;align-items:center;gap:8px;margin-top:10px">Tyle razy otwarto grę:
+  <img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fkjedlinski1-pixel.github.io%2Fliga-gminna-kosz-90&count_bg=%2379C83D&title_bg=%23555555&icon=&icon_color=%23E7E7E7&title=odwiedzin&edge_flat=false" alt="Licznik odwiedzin" style="height:20px;vertical-align:middle"></span></footer>
 </main>
 
 <!-- ================= APP ================= -->
